@@ -1,61 +1,173 @@
-<img src="https://raw.githubusercontent.com/BEPb/BEPb/5c63fa170d1cbbb0b1974f05a3dbe6aca3f5b7f3/assets/Bottom_up.svg" width="100%" />
-<h1 align="center">Hello,I'm  Adarsh Kumar Chaurasiya</h1>
-<h3 align="center">I am 4th Year B-Tech Student from G.L. Bajaj Insititute Technology and Management || Data Science Enthusiast || Passionate about Data Structure and Algorithm C++</h3>
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=AdarshChauarsiya&label=Profile%20views&color=0e75b6&style=flat" alt="AdarshChauarsiya" /> </p>
+<div align="center">
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=AdarshChauarsiya&theme=dark_lover" alt="AdarshChauarsiya" /></a> </p>
+# ♔ Hi, I'm Adarsh Kumar Chaurasiya 👋
 
-- 🔭 I’m currently works on **Data Structure And Algorithm**
-- 🌱 I’m currently learning **Data Structure and Algorithm C++,MySql,Data Science(Data Collection,Data Processing/Cleaning,Data Visualisation,EDA),Yolov8,Object detection ,Tableau,Machine Learning Algorithms**
-- 💬 Ask me about **Data Structure and Algorithm C++, Data Science, API,Web Scrapping, MySQL,Tableau, Data Visualization**
-- 📫 How to reach me **adarshkumarchaurasiya@gmail.com**
-- 👨‍💻 All of my projects are available at **https://medium.com/@adarshkumarchaurasiya**
-- 📝 I regularly write articles on **https://medium.com/@adarshkumarchaurasiya**
-- ⚡ Fun fact **Computers are fast; programmers keep it slow.**
+### Software Development Engineer 1 @ Rupeek Fintech · Backend & Conversational AI
 
-<div> <a href="https://www.linkedin.com/in/adarshchaurasiya/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank"></a>
-<a href="https://github.com/AdarshChauarsiya" target="_blank"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" target="_blank"></a>
-<a href = "mailto:adarshkumarchaurasiya@gmail.com"><img src="https://img.shields.io/badge/-Gmail-%23333?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
-</div><h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/adarshchaurasiya/" target="blank"><img align="center" src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Social/linked-in-alt.svg" alt="adarshchaurasiya/" height="30" width="40" /></a><a href="https://www.leetcode.com/https://leetcode.com/Adarsh_Chaurasiya/" target="blank"><img align="center" src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Social/leet-code.svg" alt="https://leetcode.com/Adarsh_Chaurasiya/" height="30" width="40" /></a><a href="https://kaggle.com/adarshchaurasiya" target="blank"><img align="center" src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Social/kaggle.svg" alt="adarshchaurasiya" height="30" width="40" /></a><a href="https://medium.com/@adarshkumarchaurasiya" target="blank"><img align="center" src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Social/medium.svg" alt="@adarshkumarchaurasiya" height="30" width="40" /></a><a href="https://codeforces.com/profile/Adarsh90" target="blank"><img align="center" src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Social/codeforces.svg" alt="Adarsh90" height="30" width="40" /></a></p>
+*"Every great engineer thinks **10 moves ahead**."*
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left">
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Languages/c-original.svg" alt="C" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Languages/cplusplus-original.svg" alt="CPP" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Languages/python-original.svg" alt="Python" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Database/mysql-original-wordmark.svg" alt="Mysql" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Database/microsoft-sql-server-logo.svg" alt="Microsoft Sql Server" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Database/sqlite-icon.svg" alt="Sqlite" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/BackendService/heroku-icon.svg" alt="Heroku" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Testing/selenium-logo.svg" alt="Selenium" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/ML/Scikit_learn_logo_small.svg" alt="Scikit" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/ML/logo-mark-lightbg.svg" alt="SeaBorn" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/ML/opencv-icon.svg" alt="Opencv" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/ML/pandas-original.svg" alt="Pandas" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/ML/pytorch-icon.svg" alt="Pytorch" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/ML/tensorflow-icon.svg" alt="Tensorflow" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Other/git-scm-icon.svg" alt="Git" width="40" height="40"/>
-<img src="https://raw.githubusercontent.com/teamedwardforever/Readme-Generator/71f25dd8b98329b168142a6b782a107b75eab178/svg/Skills/Frontend/ember-original-wordmark.svg" alt="Ember" width="40" height="40"/>
+<p>
+  <a href="https://adarshchauarsiya.github.io/Portfolio_1/"><img src="https://img.shields.io/badge/Portfolio-♔_The_Grandmaster's_Journey-gold?style=for-the-badge" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/adarshchaurasiya/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:adarshkumarchaurasiya@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://leetcode.com/u/Adarsh_Chaurasiya/"><img src="https://img.shields.io/badge/LeetCode-1000%2B_Problems-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
 </p>
 
-<h3 align="left">Support:</h3>
-<p><a href="https://www.buymeacoffee.com/Adarsh Chauarsiya"> <img align="left" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" width="210" alt="Adarsh Chauarsiya" /></a></p><br><br>
+<img src="https://komarev.com/ghpvc/?username=AdarshChauarsiya&style=for-the-badge&color=gold" alt="Profile Views"/>
 
-<h3 align="left">Stars</h3>
-<img align="left" height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AdarshChauarsiya&langs_count=8&theme=blue-green" alt=AdarshChauarsiya />
+</div>
 
-<p>&nbsp;<img align="center" height="180em" src="https://github-readme-stats.vercel.app/api?username=AdarshChauarsiya&show_icons=true&locale=en&theme=highcontrast" alt="AdarshChauarsiya" /></p>
+---
 
-<p><img align="center" height="180em" src="https://github-readme-streak-stats.herokuapp.com/?user=AdarshChauarsiya&theme=bear" alt="AdarshChauarsiya" /></p>
+## 🧑‍💻 About Me
 
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif"><h3 align="center">Statistics</h3>
+I'm an **SDE-1 at Rupeek Fintech, Bengaluru** — I treat every system like a chess position: study the board, calculate the lines, and only then make the move.
+
+I play on two boards at once:
+
+- 🤖 **Conversational & Agentic AI** — real-time voice agents with Speech-to-Text, LLM reasoning, and Text-to-Speech over Exotel, orchestrated with **LangGraph**.
+- ⚙️ **Backend Engineering** — Node.js and Python services, Zeebe/Camunda workflow workers, cron-based automation, and a high-availability **eSign platform with circuit-breaker failover** that I architected from scratch.
+
+Before this: B.Tech in IT from **G.L. Bajaj Institute of Technology & Management** (CGPA 8.6, Dept. Rank 3), **1000+ LeetCode problems**, and a stint mentoring **600+ students** in DSA & ML at Coding Ninjas.
+
+> Engineering, like chess, isn't about memorizing moves — it's about understanding positions. ♟️
+
+- 📍 Bengaluru, India
+- ♟️ Yes — I actually play chess. Challenge me to a game along with the interview.
+- 📄 [Download my Resume](https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z)
+
+---
+
+## 💼 Experience
+
+### 🏢 Rupeek Fintech · Bengaluru
+
+**SDE-1** · *Sep 2025 — Present*
+
+- 🗣️ Built an **Agentic AI Voicebot** for Release-out-Bond calls — STT + LLM reasoning + TTS over **Exotel** for human-like conversations, with intelligent slot-booking automation driven by customer intent and consent.
+- 💳 Delivered **IG & Consumption Loan integrations** with scheme-based credit assessment for personalized loan recommendations.
+- 🔁 Developed **Zeebe/Camunda workflow workers** and **cron-driven automation** that generates and ships renewal files to FED, reliably, on schedule.
+- 🛡️ Architected a **circuit-breaker failover system** (Opossum) for the Digital eSign platform — monitors provider health, auto-switches traffic when failures spike (Redis-backed state + Flagsmith feature flags), and recovers when the primary stabilizes.
+
+**SDE Intern** · *Apr 2025 — Aug 2025*
+
+- 🤖 Built an **agentic chatbot from scratch with LangGraph** — dynamic tool selection and custom API wrappers.
+- ✍️ Developed the **document eSign orchestration service** that internal teams call to trigger signing, track status, and fetch secure signing URLs.
+
+### 👨‍🏫 Coding Ninjas · Remote
+
+**Mentor — DSA & Machine Learning** · *Jan 2024 — May 2024*
+
+- Resolved **~600 doubts** at a **4.73/5 rating** across Data Structures, Algorithms, and Machine Learning.
+- Evaluated dozens of machine-learning projects. *Teaching a line is the fastest way to truly understand it.*
+
+### 🔬 The Sparks Foundation · Remote
+
+**Machine Learning Intern** · *Nov 2023 — Jan 2024*
+
+- Built and shipped models on **Linear Regression** and worked on **Natural Language Processing** — the first practical conversions of theory into position.
+
+---
+
+## 🎓 Education
+
+**B.Tech, Information Technology** · *2021 — 2025*
+G.L. Bajaj Institute of Technology & Management, Greater Noida
+📊 **CGPA: 8.6** · 🥉 **Department Rank 3**
+
+---
+
+## 🛠️ Tech Stack & Skills
+
+### Languages
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+
+### Backend & Infrastructure
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![Camunda](https://img.shields.io/badge/Zeebe%20%2F%20Camunda-FC5D0D?style=flat-square&logo=camunda&logoColor=white)
+
+### AI & Machine Learning
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![LLMs](https://img.shields.io/badge/LLMs-8A2BE2?style=flat-square)
+![STT/TTS](https://img.shields.io/badge/STT%20%2F%20TTS-FF6F61?style=flat-square)
+![LiveKit](https://img.shields.io/badge/LiveKit-00A98F?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![NLTK](https://img.shields.io/badge/NLTK%20%2F%20NLP-154F5B?style=flat-square)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+
+### Databases
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+
+### Core Strengths
+`System Design (HLD/LLD)` · `Circuit Breakers & Failover Strategies` · `Prompt Engineering` · `Agentic AI` · `REST APIs` · `Workflow Orchestration` · `Data Structures & Algorithms`
+
+---
+
+## 🚀 Featured Projects
+
+| ♟️ | Project | Description | Tech |
+|---|---------|-------------|------|
+| ♚ | **Digital eSign Platform** | Multi-lender, multi-provider document-signing platform with an **Opossum circuit-breaker failover system** architected from scratch — monitors provider health, auto-switches traffic on failure spikes, and recovers when the primary stabilizes. Eliminated a major failure point in the signing journey. | Node.js · Opossum · Redis · Flagsmith · MongoDB |
+| ♛ | **Agentic AI Voicebot** | Real-time voice agent for Release-out-Bond calls — STT, LLM reasoning, and TTS over Exotel for human-like conversations, plus intelligent slot-booking automation driven by customer intent and consent. | Python · LangGraph · STT/TTS · Exotel · LLM |
+| ♜ | **Loan Integrations & FED Automation** | IG & Consumption Loan integrations with scheme-based credit assessment for personalized recommendations, plus Zeebe workflow workers and cron jobs shipping renewal files to FED on schedule. | Node.js · Zeebe/Camunda · Cron · AWS |
+| ♞ | **[Movie Recommendation System](https://movie-recommendation-system-1-9e2r.onrender.com/)** 🔴 LIVE | *PickAMovieForMe* ends the endless Netflix scrolling — NLP CountVectorizer + cosine similarity over Bollywood & Hollywood titles picks your next film in seconds. [📝 Read the blog](https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c) | NLP · NLTK · Cosine Similarity · Streamlit |
+| ♝ | **OTP Fraud Prevention** | OTP verification fused with geolocation tracking — transactions only succeed if the initiator is within 200 m of the cardholder. | Python · Streamlit · SQLite · Geolocation |
+| ♟ | **Data Science & Utilities** | Regression and NLP models, Tableau dashboards, web scrapers with BeautifulSoup & Selenium, Streamlit apps. | Sk-Learn · NLP · Tableau · BeautifulSoup |
+| ♔ | **[Chess-Themed Portfolio](https://adarshchauarsiya.github.io/Portfolio_1/)** 🔴 LIVE | A portfolio where scrolling plays a real game (the Ruy Lopez), the recruiter is on the clock, and every project is a piece on the board. Pure HTML/CSS/JS — no frameworks, no build step. | HTML · CSS · JavaScript |
+
+---
+
+## 🏆 Achievements
+
+- 🧩 **1000+ problems** solved on [LeetCode](https://leetcode.com/u/Adarsh_Chaurasiya/) · **1500+** on [Code Studio](https://www.naukri.com/code360/profile/86ff0df7-7617-466e-9b57-5a09cb30c265)
+- 🥇 **Winner — GIH Hackathon**
+- 🥈 **Runner-up — Nest Hackathon** (Regional)
+- 🌍 **TCS CodeVita Season 11** — Global Rank **3520**
+- ⚔️ **Intercollege Coding Competition** — Rank **4**
+- 🎓 **Department Rank 3** · CGPA 8.6 — B.Tech IT, GLBITM '25
+- 📖 **600+ doubts resolved** at Coding Ninjas with a **4.73/5** mentor rating
+
+---
+
+## 📊 GitHub Stats
+
 <div align="center">
-<a href="https://github.com/AdarshChauarsiya">
-<img align="center" src="http://github-profile-summary-cards.vercel.app/api/cards/stats?username=AdarshChauarsiya&theme=radical" height="180em" />
-<img align="center" src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=AdarshChauarsiya&theme=highcontrast" height="180em" />
-<img align="center" src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=AdarshChauarsiya&theme=radical" height="180em" />
-<img align="center" src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=AdarshChauarsiya&theme=nightowl" height="180em" />
-<img align="center" src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=AdarshChauarsiya&theme=vision_friendly_dark" height="180em" />
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=AdarshChauarsiya&show_icons=true&theme=gruvbox&hide_border=true&rank_icon=github" alt="GitHub Stats"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AdarshChauarsiya&layout=compact&theme=gruvbox&hide_border=true" alt="Top Languages"/>
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=AdarshChauarsiya&theme=gruvbox&hide_border=true" alt="GitHub Streak"/>
+
+</div>
+
+---
+
+## ✍️ Writing
+
+- 📝 [Movie Recommendation System — Bollywood & Hollywood using Python, Streamlit and CountVectorizer](https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c) · Medium
+
+---
+
+## 📫 Let's Connect
+
+<div align="center">
+
+<a href="mailto:adarshkumarchaurasiya@gmail.com"><img src="https://img.shields.io/badge/Gmail-adarshkumarchaurasiya@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Gmail"/></a>
+<a href="https://www.linkedin.com/in/adarshchaurasiya/"><img src="https://img.shields.io/badge/LinkedIn-adarshchaurasiya-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://github.com/AdarshChauarsiya"><img src="https://img.shields.io/badge/GitHub-AdarshChauarsiya-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://leetcode.com/u/Adarsh_Chaurasiya/"><img src="https://img.shields.io/badge/LeetCode-Adarsh__Chaurasiya-FFA116?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
+<a href="https://medium.com/@adarshkumarchaurasiya"><img src="https://img.shields.io/badge/Medium-@adarshkumarchaurasiya-000000?style=flat-square&logo=medium&logoColor=white" alt="Medium"/></a>
+
+<br/><br/>
+
+*♔ The game is won — let's set up the next board together. · **1 – 0***
+
 </div>
