@@ -2,7 +2,7 @@
 
 Backend engineer at Rupeek Fintech, Bengaluru. I work on voice agents and document services.
 
-[Portfolio](https://adarshchauarsiya.github.io/Portfolio_1/) &nbsp;|&nbsp; [LinkedIn](https://www.linkedin.com/in/adarshchaurasiya/) &nbsp;|&nbsp; [Resume](https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z) &nbsp;|&nbsp; [LeetCode](https://leetcode.com/u/Adarsh_Chaurasiya/) &nbsp;|&nbsp; [Email](mailto:adarshkumarchaurasiya@gmail.com)
+<p><img src="assets/icon-portfolio.svg" width="18" height="18" align="center" alt=""> <a href="https://adarshchauarsiya.github.io/Portfolio_1/">Portfolio</a> &nbsp;&nbsp; <img src="assets/icon-linkedin.svg" width="18" height="18" align="center" alt=""> <a href="https://www.linkedin.com/in/adarshchaurasiya/">LinkedIn</a> &nbsp;&nbsp; <img src="assets/icon-resume.svg" width="18" height="18" align="center" alt=""> <a href="https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z">Resume</a> &nbsp;&nbsp; <img src="assets/icon-leetcode.svg" width="18" height="18" align="center" alt=""> <a href="https://leetcode.com/u/Adarsh_Chaurasiya/">LeetCode</a> &nbsp;&nbsp; <img src="assets/icon-codestudio.svg" width="18" height="18" align="center" alt=""> <a href="https://www.naukri.com/code360/profile/86ff0df7-7617-466e-9b57-5a09cb30c265">Code Studio</a> &nbsp;&nbsp; <img src="assets/icon-email.svg" width="18" height="18" align="center" alt=""> <a href="mailto:adarshkumarchaurasiya@gmail.com">Email</a></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg"><img src="assets/wave-light.svg" alt="" width="100%"></picture>
 
@@ -11,7 +11,7 @@ Backend engineer at Rupeek Fintech, Bengaluru. I work on voice agents and docume
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://adarshchauarsiya.github.io/AdarshChauarsiya/simulator/#voicebot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/voice-dark.svg"><img src="assets/voice-light.svg" alt="A voice wave leads to a booked calendar slot"></picture></a>
+<a href="https://adarshchauarsiya.github.io/AdarshChauarsiya/simulator/#voicebot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/voice-dark.svg"><img src="assets/voice-light.svg" alt="A short phone conversation that ends with a booked slot"></picture></a>
 <br><br>
 <b>Voice agent</b><br>
 Calls customers, understands the reply and books a slot once they agree.<br><br>
@@ -69,12 +69,7 @@ My work and background, on a page that plays a chess opening as you scroll.<br><
 
 ## Experience
 
-| Role | Company | When |
-|:--|:--|:--|
-| Software Engineer (SDE-1) | Rupeek Fintech | Sep 2025 to now |
-| Software Engineering Intern | Rupeek Fintech | Apr to Aug 2025 |
-| DSA and ML Mentor | Coding Ninjas | Jan to May 2024 |
-| Machine Learning Intern | The Sparks Foundation | Nov 2023 to Jan 2024 |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" alt="Software Engineer (SDE-1) at Rupeek Fintech since September 2025. Software Engineering Intern at Rupeek, April to August 2025. DSA and ML Mentor at Coding Ninjas, January to May 2024. Machine Learning Intern at The Sparks Foundation, November 2023 to January 2024." width="100%"></picture>
 
 At Rupeek I have:
 
@@ -84,21 +79,13 @@ At Rupeek I have:
 
 ## Tools
 
-| Area | What I use |
-|:--|:--|
-| Languages | JavaScript, Python, Java, C++, SQL |
-| Backend | Node.js, Express, FastAPI, Kafka, Camunda |
-| AI | LangGraph, LiveKit, speech to text, text to speech |
-| Data | PostgreSQL, MongoDB, Redis, MySQL |
-| Cloud | AWS, Docker, Jenkins, Grafana |
-| Frontend | React, HTML, CSS |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="JavaScript, Python, Java, C++, SQL, Node.js, Express, FastAPI, Kafka, Camunda, LangGraph, LiveKit, speech to text, text to speech, PostgreSQL, MongoDB, Redis, MySQL, AWS, Docker, Jenkins, Grafana, React, HTML and CSS." width="100%"></picture>
 
-## Education and achievements
+## Achievements
 
-- B.Tech in Information Technology, G.L. Bajaj Institute, 2021 to 2025. CGPA 8.6, third in the department.
-- Winner, GIH Hackathon. Runner-up, Nest Hackathon (regional).
-- Global rank 3520, TCS CodeVita Season 11. Fourth, Intercollege Coding Competition.
-- More than 1,000 problems solved on [LeetCode](https://leetcode.com/u/Adarsh_Chaurasiya/).
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/achievements-dark.svg"><img src="assets/achievements-light.svg" alt="Winner, GIH Hackathon. Runner-up, Nest Hackathon. Global rank 3520, TCS CodeVita Season 11. Fourth, Intercollege Coding Competition. More than 1000 LeetCode problems. More than 850 Code Studio problems. Third in department, B.Tech IT, CGPA 8.6. Rated 4.73 of 5 as a Coding Ninjas mentor." width="100%"></picture>
+
+B.Tech in Information Technology, G.L. Bajaj Institute of Technology and Management, 2021 to 2025.
 
 <details>
 <summary>More projects</summary>
