@@ -175,7 +175,31 @@ sequenceDiagram
 
 </details>
 
+## More projects
+
+Select a card to open the project.
+
+<p align="center">
+<a href="https://movie-recommendation-system-1-9e2r.onrender.com/"><img src="assets/card-movies.svg" width="49%" alt="Movie recommender, live"/></a>
+<img src="assets/card-otp.svg" width="49%" alt="OTP fraud prevention"/>
+<a href="https://github.com/AdarshChauarsiya/Digit-Classification-Project"><img src="assets/card-digits.svg" width="49%" alt="Handwritten digits, 97.6% accurate"/></a>
+<a href="https://github.com/AdarshChauarsiya/Data-Science-Assignment-eCommerce-Transactions-Dataset"><img src="assets/card-customers.svg" width="49%" alt="Shopper segments"/></a>
+<a href="https://github.com/AdarshChauarsiya/Bank-Loan-Analysis-Tableau"><img src="assets/card-loans.svg" width="49%" alt="Bank loan dashboard"/></a>
+<a href="https://github.com/AdarshChauarsiya/Case-Study-of-indian-Startups"><img src="assets/card-startups.svg" width="49%" alt="Startup funding study"/></a>
+<a href="https://adarshchauarsiya.github.io/Portfolio_1/"><img src="assets/card-portfolio.svg" width="49%" alt="Portfolio site, live"/></a>
+<a href="https://github.com/AdarshChauarsiya/Leetcode_My_Problems-Sol."><img src="assets/card-dsa.svg" width="49%" alt="LeetCode solutions"/></a>
+</p>
+
+I also wrote about [how the movie recommender works](https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c).
+
+<!-- Link the OTP card to its repo only after the Twilio token in that repo is revoked. -->
+
 ## Experience
+
+<img src="assets/experience.svg" width="880" alt="Timeline: SDE-1 at Rupeek since September 2025, SDE intern at Rupeek from April to August 2025, mentor at Coding Ninjas in 2024, and machine learning intern at The Sparks Foundation from 2023 to 2024."/>
+
+<details>
+<summary><b>What I did in each role</b></summary>
 
 **Software Engineer (SDE-1), Rupeek Fintech** · Sep 2025 to now
 
@@ -198,23 +222,11 @@ sequenceDiagram
 
 **B.Tech in Information Technology, G.L. Bajaj Institute** · 2021 to 2025. CGPA 8.6, third in the department.
 
+</details>
+
 ## Tools I use
 
-| | |
-|---|---|
-| **Languages** | JavaScript, Python, Java, C++, SQL |
-| **Backend** | Node.js, Express, FastAPI, Socket.IO, Zeebe/Camunda, Kafka |
-| **Frontend** | React, HTML, CSS |
-| **AI** | LangGraph, LLM tool calling, speech to text, text to speech, LiveKit, scikit-learn |
-| **Data** | MongoDB, PostgreSQL, MySQL, Redis |
-| **Documents** | Chromium, Ghostscript, Apache PDFBox, Strapi |
-| **Infrastructure** | AWS (EKS, S3), Docker, Jenkins, Grafana, Liquibase, Opossum, Flagsmith |
-
-## More projects
-
-- **[Movie Recommendation System](https://movie-recommendation-system-1-9e2r.onrender.com/)** suggests Bollywood and Hollywood films by text similarity. [How I built it](https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c)
-- **[OTP Fraud Prevention](https://github.com/AdarshChauarsiya/Otp-Based-Fraud)** approves a payment only when the person paying is within 200 m of the cardholder.
-- **[Chess portfolio](https://adarshchauarsiya.github.io/Portfolio_1/)** plays through a Ruy Lopez as you scroll. Plain HTML, CSS and JavaScript.
+<img src="assets/tools.svg" width="880" alt="JavaScript, Python, Java, C++, SQL, Node.js, Express, FastAPI, Socket.IO, Kafka, Zeebe, Camunda, Opossum, LangGraph, LiveKit, LLM tool calling, speech to text, text to speech, scikit-learn, PostgreSQL, MongoDB, Redis, MySQL, SQLite, Chromium, Ghostscript, Apache PDFBox, Strapi, AWS, Docker, Jenkins, Grafana, Liquibase, Flagsmith, React, HTML and CSS."/>
 
 ---
 
