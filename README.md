@@ -3,11 +3,11 @@
 <img src="assets/hero.svg" width="880" alt="Adarsh Kumar Chaurasiya. A chessboard plays the Ruy Lopez while five moves name five career steps."/>
 
 <p>
-  <a href="https://adarshchauarsiya.github.io/Portfolio_1/"><img src="https://img.shields.io/badge/Portfolio-1f4a3a?style=for-the-badge" alt="Portfolio"/></a>
-  <a href="https://www.linkedin.com/in/adarshchaurasiya/"><img src="https://img.shields.io/badge/LinkedIn-1f4a3a?style=for-the-badge" alt="LinkedIn"/></a>
-  <a href="mailto:adarshkumarchaurasiya@gmail.com"><img src="https://img.shields.io/badge/Email-1f4a3a?style=for-the-badge" alt="Email"/></a>
-  <a href="https://leetcode.com/u/Adarsh_Chaurasiya/"><img src="https://img.shields.io/badge/LeetCode-1000%2B_solved-1f4a3a?style=for-the-badge&logo=leetcode" alt="LeetCode, 1000+ solved"/></a>
-  <a href="https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z"><img src="https://img.shields.io/badge/Resume-1f4a3a?style=for-the-badge" alt="Resume"/></a>
+  <a href="https://adarshchauarsiya.github.io/Portfolio_1/"><img src="assets/btn-portfolio.svg" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/adarshchaurasiya/"><img src="assets/btn-linkedin.svg" alt="LinkedIn"/></a>
+  <a href="mailto:adarshkumarchaurasiya@gmail.com"><img src="assets/btn-email.svg" alt="Email"/></a>
+  <a href="https://leetcode.com/u/Adarsh_Chaurasiya/"><img src="assets/btn-leetcode.svg" alt="LeetCode, 1000+ solved"/></a>
+  <a href="https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z"><img src="assets/btn-resume.svg" alt="Resume"/></a>
 </p>
 
 </div>
@@ -15,6 +15,12 @@
 I'm a software engineer at **Rupeek Fintech** in Bengaluru, on the team that looks after a loan once it has been paid out. My work falls into two halves: voice agents that hold real phone conversations, and the backend services that must keep going when a provider fails.
 
 I also play chess, which explains the pawns below. Challenge me to a game along with the interview.
+
+## Achievements
+
+<img src="assets/achievements.svg" width="880" alt="Winner, GIH Hackathon. Runner-up, Nest Hackathon (regional). Global rank 3520, TCS CodeVita Season 11. Rank 4, Intercollege Coding Competition. 1000+ LeetCode problems. 1500+ Code Studio problems. Department rank 3, CGPA 8.6. About 600 doubts resolved at Coding Ninjas, rated 4.73 of 5."/>
+
+See my solved problems on [LeetCode](https://leetcode.com/u/Adarsh_Chaurasiya/) and [Code Studio](https://www.naukri.com/code360/profile/86ff0df7-7617-466e-9b57-5a09cb30c265).
 
 ## How my projects work
 
@@ -76,7 +82,9 @@ Start a game, share a six-letter code and play in the browser. The server checks
 **Software Engineer (SDE-1), Rupeek Fintech** · Sep 2025 to now
 
 - Built the voice agent for release calls, and lead the integration of a voice bot for renewal calls: event contracts, signed callbacks and transcript delivery.
-- Designed the circuit-breaker failover for the eSign platform.
+- Built the instant loan renewal workflow, which closes the old loan and opens the new one automatically. When nothing goes wrong, a renewal now takes **2 to 3 hours instead of 2 to 3 days**.
+- Designed the document generation and eSign platform (HLD and LLD), with circuit-breaker failover between two signing providers.
+- Built document pipelines with Chromium, Ghostscript, Apache PDFBox and Strapi, and tracked P95 latency to find slow steps.
 - Integrated IG and consumption loans, with scheme-based credit assessment.
 - Wrote Zeebe/Camunda workers and scheduled jobs that generate and deliver renewal files to a lending partner.
 - Mentor interns: knowledge-transfer sessions, onboarding and code review.
@@ -96,24 +104,19 @@ Start a game, share a six-letter code and play in the browser. The server checks
 
 | | |
 |---|---|
-| **Languages** | JavaScript, Python, C++, SQL |
+| **Languages** | JavaScript, Python, Java, C++, SQL |
 | **Backend** | Node.js, Express, FastAPI, Socket.IO, Zeebe/Camunda, Kafka |
 | **Frontend** | React, HTML, CSS |
 | **AI** | LangGraph, LLM tool calling, speech to text, text to speech, LiveKit, scikit-learn |
 | **Data** | MongoDB, PostgreSQL, MySQL, Redis |
-| **Infrastructure** | AWS (EKS, S3), Opossum, Flagsmith |
+| **Documents** | Chromium, Ghostscript, Apache PDFBox, Strapi |
+| **Infrastructure** | AWS (EKS, S3), Docker, Jenkins, Grafana, Liquibase, Opossum, Flagsmith |
 
 ## More projects
 
 - **[Movie Recommendation System](https://movie-recommendation-system-1-9e2r.onrender.com/)** suggests Bollywood and Hollywood films by text similarity. [How I built it](https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c)
 - **[OTP Fraud Prevention](https://github.com/AdarshChauarsiya/Otp-Based-Fraud)** approves a payment only when the person paying is within 200 m of the cardholder.
 - **[Chess portfolio](https://adarshchauarsiya.github.io/Portfolio_1/)** plays through a Ruy Lopez as you scroll. Plain HTML, CSS and JavaScript.
-
-## Results
-
-- Winner, GIH Hackathon. Runner-up, Nest Hackathon (regional).
-- Global rank 3520, TCS CodeVita Season 11.
-- More than 1000 problems on [LeetCode](https://leetcode.com/u/Adarsh_Chaurasiya/) and 1500 on [Code Studio](https://www.naukri.com/code360/profile/86ff0df7-7617-466e-9b57-5a09cb30c265).
 
 ---
 
