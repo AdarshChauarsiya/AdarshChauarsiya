@@ -1,105 +1,179 @@
-// Run: node tools/build.mjs   (writes assets/*.svg and simulator/index.html)
-import { readFileSync, writeFileSync } from "node:fs";
-import { scenarios, W, H } from "./scenarios.mjs";
+// Run: node tools/build.mjs   (writes every animation in assets/)
+import { writeFileSync } from "node:fs";
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const C = { board: "#1f4a3a", line: "#7fa592", buff: "#efe6cc", ink: "#1b2a23", soft: "#54645b", gold: "#f2c14e", bad: "#f0a08e", ok: "#a9dbb0", off: "#8fa79b", text: "#fbf5e3" };
-const FILL = { "": C.buff, on: C.gold, bad: C.bad, ok: C.ok, off: C.off };
-const NW = 180, NH = 62;
-const SANS = "Verdana, 'DejaVu Sans', Geneva, sans-serif";
-const h = (n) => n.h ?? NH;
-const mid = (n) => [n.x + NW / 2, n.y + h(n) / 2];
-const rest = (n) => [n.x, n.y + h(n) / 2]; // the pawn waits on a box's left edge, clear of its label
-const PAWN = `<path d="M0-21a7.500 7.500 0 0 1 4.600 13.400H6.500v3.400H4C4.600 2 7 5.500 10 8.500V13H-10V8.500C-7 5.500-4.600 2-4-4.200H-6.500V-7.600H-4.600A7.500 7.500 0 0 1 0-21Z" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`;
+const F = "Verdana, 'DejaVu Sans', Geneva, sans-serif", M = "Menlo, 'DejaVu Sans Mono', Consolas, monospace";
+const HUE = { coral: "#ff7d6e", cyan: "#4cc9f0", amber: "#ffc247", violet: "#a98bff", mint: "#4fdcaa" };
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const n = (v) => +v.toFixed(4);
 
-// Shows an element only during the steps listed.
-function during(steps, total, dur) {
-  if (steps.length === total) return "";
-  const on = Array.from({ length: total }, (_, i) => (steps.includes(i) ? 1 : 0));
-  return `<animate attributeName="opacity" calcMode="discrete" dur="${dur}s" repeatCount="indefinite" values="${on.join(";")}" keyTimes="${on.map((_, i) => (i / total).toFixed(4)).join(";")}"/>`;
+// Each scene loops every T seconds. These helpers turn times in seconds into SVG animation.
+function kit(T) {
+  const loop = (attr, frames, extra = "") => {
+    const f = [...frames];
+    if (f[0][0] > 0) f.unshift([0, f[0][1]]);
+    if (f.at(-1)[0] < T) f.push([T, f.at(-1)[1]]);
+    return `<animate attributeName="${attr}" dur="${T}s" repeatCount="indefinite" values="${f.map((x) => x[1]).join(";")}" keyTimes="${f.map((x) => n(x[0] / T)).join(";")}" ${extra}/>`;
+  };
+  const turn = (type, frames) => loop("transform", frames).replace("<animate ", `<animateTransform type="${type}" `);
+  const show = (a, b, body, still = 0) =>
+    `<g opacity="${still}">${loop("opacity", [[0, 0], [a, 0], [a + 0.25, 1], [b - 0.25, 1], [b, 0]].filter((x, i, l) => !i || x[0] > l[i - 1][0]))}${body}</g>`;
+  const move = (frames, body, attrs = "") => `<g transform="translate(${frames[0][1]})" ${attrs}>${turn("translate", frames)}${body}</g>`;
+  return { loop, turn, show, move, T };
 }
+const text = (x, y, s, size, fill, more = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
+const box = (x, y, w, h, fill, r = 8, more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`;
+const BOLD = 'font-weight="700"', MID = 'text-anchor="middle"';
+const save = (name, h, bg, label, body) =>
+  writeFileSync(`assets/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 ${h}" role="img" aria-label="${esc(label)}" font-family="${F}">${box(0, 0, 880, h, bg, 14)}${body}</svg>`);
 
-function diagram(s) {
-  const steps = s.choices[0].steps, n = steps.length, dur = n * 3;
-  const state = Object.fromEntries(Object.entries(s.nodes).map(([k, v]) => [k, ["", v.sub]]));
-  const frames = steps.map(([from, to, , set]) => {
-    // A changed box shows its new state from the step where the pawn sets it.
-    for (const [k, v] of Object.entries(set ?? {})) state[k] = v;
-    const f = structuredClone(state);
-    for (const k of [from, to]) if (f[k][0] === "") f[k] = ["on", f[k][1]];
-    return f;
-  });
-  const lines = s.edges.map(([a, b]) => {
-    const [p, q] = [mid(s.nodes[a]), mid(s.nodes[b])];
-    return `<path d="M${p}L${q}"/>`;
-  }).join("");
-  const nodes = Object.entries(s.nodes).map(([k, v]) => {
-    const looks = new Map();
-    frames.forEach((f, i) => {
-      const key = JSON.stringify(f[k]);
-      looks.set(key, [...(looks.get(key) ?? []), i]);
-    });
-    const y1 = v.y + h(v) / 2 - 5, y2 = v.y + h(v) / 2 + 15, cx = v.x + NW / 2;
-    return [...looks].map(([key, at]) => {
-      const [look, sub] = JSON.parse(key);
-      return `<g opacity="${at.includes(0) ? 1 : 0}">${during(at, n, dur)}<rect x="${v.x}" y="${v.y}" width="${NW}" height="${h(v)}" rx="3" fill="${FILL[look]}"/><text x="${cx}" y="${y1}" font-size="16" font-weight="700" fill="${C.ink}">${esc(v.label)}</text><text x="${cx}" y="${y2}" font-size="${sub.length > 24 ? 10.5 : 12.5}" fill="${look === "" ? C.soft : C.ink}">${esc(sub)}</text></g>`;
-    }).join("");
-  }).join("\n");
-  const pos = [], times = [];
-  steps.forEach(([from, to], i) => {
-    const p = rest(s.nodes[from]).join(" "), q = rest(s.nodes[to]).join(" ");
-    pos.push(p, p, q, q);
-    times.push(i / n, (i + 0.2) / n, (i + 0.65) / n, (i + 0.999) / n);
-  });
-  pos.push(pos.at(-1)); times.push(1);
-  const captions = steps.map(([, , text], i) =>
-    `<text x="${W / 2}" y="358" font-size="18" fill="${C.text}" opacity="${i ? 0 : 1}">${during([i], n, dur)}${esc(text)}</text>`).join("\n");
-  const dots = steps.map((_, i) => `<rect x="${W / 2 - n * 11 + i * 22}" y="380" width="16" height="4" fill="${C.line}"/><rect x="${W / 2 - n * 11 + i * 22}" y="380" width="16" height="4" fill="${C.gold}" opacity="0">${during([i], n, dur)}</rect>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.title)}: ${esc(steps.map((x) => x[2]).join(". "))}" font-family="${SANS}" text-anchor="middle">
-<rect width="${W}" height="${H}" rx="6" fill="${C.board}"/>
-<g stroke="${C.line}" stroke-width="2.500">${lines}</g>
-${nodes}
-<g transform="translate(${pos[0]})"><animateTransform attributeName="transform" type="translate" dur="${dur}s" repeatCount="indefinite" values="${pos.join(";")}" keyTimes="${times.map((t) => t.toFixed(4)).join(";")}"/>${PAWN}</g>
-${captions}
-${dots}
-</svg>`;
-}
-
-function hero() {
-  const S = 44, X = 24, Y = 24, moves = [
-    ["e4", "e2", "e4", "B.Tech in IT, 2021 to 2025"],
-    ["e5", "e7", "e5", "DSA and ML mentor, Coding Ninjas, 2024"],
-    ["Nf3", "g1", "f3", "SDE intern, Rupeek, April 2025"],
-    ["Nc6", "b8", "c6", "SDE-1, Rupeek, September 2025"],
-    ["Bb5", "f1", "b5", "Owner of a new document service, 2026"],
-  ];
-  const dur = 16, xy = (sq) => [X + (sq.charCodeAt(0) - 97) * S + S / 2, Y + (8 - sq[1]) * S + S / 2];
-  let squares = "", pieces = "";
-  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++)
-    squares += `<rect x="${X + f * S}" y="${Y + r * S}" width="${S}" height="${S}" fill="${(r + f) % 2 ? "#5b8f77" : C.buff}"/>`;
-  const back = "♜♞♝♛♚♝♞♜";
-  for (const [rank, white] of [[8, 0], [7, 0], [2, 1], [1, 1]]) for (let f = 0; f < 8; f++) {
-    const sq = "abcdefgh"[f] + rank, [x, y] = xy(sq), i = moves.findIndex((m) => m[1] === sq);
-    let anim = "";
-    if (i >= 0) {
-      const [tx, ty] = xy(moves[i][2]), t = (1 + i * 2) / dur;
-      anim = `<animateTransform attributeName="transform" type="translate" dur="${dur}s" repeatCount="indefinite" values="${x} ${y};${x} ${y};${tx} ${ty};${tx} ${ty};${x} ${y}" keyTimes="0;${t.toFixed(4)};${(t + 0.7 / dur).toFixed(4)};0.97;1"/>`;
-    }
-    pieces += `<g transform="translate(${x} ${y})">${anim}<text y="13" font-size="36" fill="${white ? "#fff" : C.ink}" stroke="${C.ink}" stroke-width="${white ? 1.2 : 0}">${rank === 2 || rank === 7 ? "♟" : back[f]}\uFE0E</text></g>`;
+/* Header: a voice waveform in the colours of the five projects */
+{
+  const hues = Object.values(HUE), bars = [];
+  for (let i = 0; i < 68; i++) {
+    const x = 36 + i * 12, peak = 16 + 62 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11 + 0.6));
+    const at = [0.35, 1, 0.5, 0.85, 0.35].map((k, j) => n(peak * (0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + j * 1.7)) * k + 0.1)));
+    at[4] = at[0];
+    bars.push(`<rect x="${x}" y="${n(238 - at[0])}" width="7" height="${n(at[0] * 2)}" rx="3.500" fill="${hues[Math.min(4, Math.floor(i / 13.6))]}"><animate attributeName="height" dur="3.200s" repeatCount="indefinite" values="${at.map((a) => n(a * 2)).join(";")}"/><animate attributeName="y" dur="3.200s" repeatCount="indefinite" values="${at.map((a) => n(238 - a)).join(";")}"/></rect>`);
   }
-  const rows = moves.map(([san, , , text], i) => {
-    const y = 226 + i * 33, t = ((1 + i * 2) / dur).toFixed(4);
-    return `<g><animate attributeName="opacity" calcMode="discrete" dur="${dur}s" repeatCount="indefinite" values="0.300;1" keyTimes="0;${t}"/><text x="424" y="${y}" font-size="17" font-weight="700" fill="${C.gold}">${san}</text><text x="484" y="${y}" font-size="17" fill="${C.text}">${text}</text></g>`;
-  }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Adarsh Kumar Chaurasiya, backend and conversational AI engineer. A chessboard plays the Ruy Lopez while five moves name five career steps." font-family="${SANS}">
-<rect width="${W}" height="${H}" rx="6" fill="${C.board}"/>${squares}<g text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', sans-serif">${pieces}</g>
-<g font-family="Georgia, 'DejaVu Serif', serif" fill="${C.text}"><text x="422" y="72" font-size="42">Adarsh Kumar</text><text x="422" y="120" font-size="42">Chaurasiya</text></g>
-<text x="424" y="160" font-size="17" fill="${C.text}">I build backend services and voice agents.</text>${rows}</svg>`;
+  save("hero", 330, "#17143a", "Adarsh Kumar Chaurasiya. I build voice agents and the backend services behind them.",
+    text(36, 76, "Adarsh Kumar Chaurasiya", 46, "#fff", BOLD) +
+    text(38, 114, "I build voice agents and the backend services behind them.", 20, "#cfc9f5") + bars.join(""));
 }
 
-writeFileSync("assets/hero.svg", hero());
-for (const s of scenarios) writeFileSync(`assets/${s.file}.svg`, diagram(s));
-const page = readFileSync("tools/simulator.template.html", "utf8");
-const data = JSON.stringify({ scenarios, W, NW, NH, PAWN }).replace(/</g, "\\u003c");
-writeFileSync("simulator/index.html", page.replace("__DATA__", () => data));
+/* 1. Voice agent: a phone call beside the booking calendar */
+{
+  const { show, loop } = kit(16), C = HUE.coral, bg = "#33163b";
+  const say = (t, who, y, lines) => {
+    const w = 316, x = who ? 254 : 296;
+    return show(t, 15.7, box(x, y, w, 22 + lines.length * 21, who ? "#5a2c63" : C, 14) +
+      lines.map((l, i) => text(x + 16, y + 27 + i * 21, l, 15, who ? "#fff" : "#2a0f1f")).join(""));
+  };
+  const wave = Array.from({ length: 13 }, (_, i) => {
+    const h = 10 + 34 * Math.abs(Math.sin(i * 1.1 + 0.5));
+    return `<rect x="${60 + i * 11}" y="${n(216 - h / 2)}" width="6" height="${n(h)}" rx="3" fill="${C}"><animate attributeName="height" dur="0.900s" begin="-${n(i * 0.13)}s" repeatCount="indefinite" values="6;${n(h)};6"/><animate attributeName="y" dur="0.900s" begin="-${n(i * 0.13)}s" repeatCount="indefinite" values="213;${n(216 - h / 2)};213"/></rect>`;
+  }).join("");
+  const slots = ["10:00", "11:00", "12:00", "2:00", "3:00", "4:00"].map((s, i) => {
+    const x = 636 + (i % 2) * 106, y = 104 + (i >> 1) * 62, full = i === 0 || i === 4;
+    return box(x, y, 96, 50, full ? "#452350" : "#fff", 8, i === 1 ? "" : "") +
+      (i === 1 ? `<g>${loop("opacity", [[0, 0], [7.4, 0], [7.5, 1], [7.9, 0.3], [8.3, 1], [8.7, 0.3], [9.1, 1]])}${box(x, y, 96, 50, HUE.mint)}</g>` : "") +
+      text(x + 48, y + 23, s, 15, full ? "#b48dbd" : "#33163b", `${BOLD} ${MID}`) +
+      (i === 1 ? show(0, 9, text(x + 48, y + 40, "open", 11.5, "#6a4a72", MID), 1) + show(9, 16, text(x + 48, y + 40, "booked", 11.5, "#0c4431", MID))
+        : text(x + 48, y + 40, full ? "full" : "open", 11.5, full ? "#b48dbd" : "#6a4a72", MID));
+  }).join("");
+  const state = [[0, 2.8, "Speaking"], [2.8, 5.2, "Listening"], [5.2, 9.2, "Checking the calendar"], [9.2, 12.4, "Speaking"], [12.4, 16, "Call finished"]]
+    .map(([a, b, s], i) => show(a, b, text(130, 268, s, 15, "#fff", `${MID} ${BOLD}`), i ? 0 : 1)).join("");
+  save("voicebot", 380, bg, "A phone call. The agent asks when the customer can visit, the customer says tomorrow at 11, the 11 o'clock slot turns green, and the agent confirms.",
+    box(28, 28, 204, 324, "#4a2453", 26) + `<circle cx="130" cy="104" r="38" fill="${C}"/><path d="M114 98v12M122 90v28M130 95v18M138 86v36M146 98v12" stroke="#33163b" stroke-width="5" stroke-linecap="round"/>` +
+    text(130, 168, "Voice agent", 17, "#fff", `${MID} ${BOLD}`) + wave + state +
+    `<circle cx="130" cy="312" r="20" fill="#e5484d"/><path d="M120 315c5-5 15-5 20 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+    say(0.3, 1, 48, ["Hello! When would you like to", "visit for your release?"]) + say(3, 0, 134, ["Tomorrow at 11 works for me."]) +
+    show(5.4, 9.2, text(264, 214, "agreed: yes, time: 11:00", 14, "#ffb8ae", `font-family="${M}"`)) + say(9.4, 1, 234, ["Done. You are booked for 11", "tomorrow. See you then!"]) +
+    text(636, 74, "Tomorrow", 20, "#fff", BOLD) + slots);
+}
+
+/* 2. Chatbot: tools circle the model, with the trace beside them */
+{
+  const { show, move, loop } = kit(15), C = HUE.cyan, cx = 238, cy = 190;
+  const tools = ["Weather", "Loan lookup", "arXiv", "Wikipedia", "Web search"].map((name, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return { name, x: n(cx + 158 * Math.cos(a)), y: n(cy + 132 * Math.sin(a)) };
+  });
+  const call = (i, t) => {
+    const p = tools[i], a = `${cx} ${cy}`, b = `${p.x} ${p.y}`;
+    return show(t, t + 3, `<path d="M${a}L${b}" stroke="${C}" stroke-width="5"/>`) +
+      `<g opacity="0">${loop("opacity", [[0, 0], [t, 0], [t + 0.1, 1], [t + 2.9, 1], [t + 3, 0]])}${move([[0, a], [t, a], [t + 1.1, b], [t + 1.8, b], [t + 2.9, a]], `<circle r="9" fill="#fff"/>`)}</g>`;
+  };
+  const hit = (i, t) => show(t + 1, t + 3, `<ellipse cx="${tools[i].x}" cy="${tools[i].y}" rx="64" ry="27" fill="${C}"/>${text(tools[i].x, tools[i].y + 5, tools[i].name, 14.5, "#06213f", `${MID} ${BOLD}`)}`);
+  const lines = [[0.4, "you", "What’s my loan rate, and"], [0.4, "", "is it raining in Noida?"], [2.2, "think", "two questions, two tools"], [3.2, "call", "get_loan(“Adarsh|interest”)"], [5.6, "got", "interest rate"], [6.6, "call", "get_weather(“Noida”)"], [9, "got", "light rain, 24°C"], [10.4, "say", "I found your rate, and yes,"], [10.4, "", "it is raining in Noida."]];
+  save("chatbot", 380, "#0c2350", "A model sits in the middle of five tools. One question makes it call loan lookup, then weather, and then answer.",
+    `<ellipse cx="${cx}" cy="${cy}" rx="158" ry="132" fill="none" stroke="#2c4f8f" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>` + call(1, 3) + call(0, 6.5) +
+    tools.map((t) => `<ellipse cx="${t.x}" cy="${t.y}" rx="62" ry="25" fill="#1d3f7c"/>${text(t.x, t.y + 5, t.name, 14, "#dbe9ff", MID)}`).join("") + hit(1, 3) + hit(0, 6.5) +
+    `<circle cx="${cx}" cy="${cy}" r="50" fill="none" stroke="${C}" stroke-width="3"><animate attributeName="r" dur="2.500s" repeatCount="indefinite" values="48;66"/><animate attributeName="opacity" dur="2.500s" repeatCount="indefinite" values="0.800;0"/></circle><circle cx="${cx}" cy="${cy}" r="48" fill="${C}"/>` +
+    text(cx, cy - 1, "Model", 17, "#06213f", `${MID} ${BOLD}`) + text(cx, cy + 18, "decides", 13, "#06213f", MID) +
+    box(476, 36, 376, 308, "#071633", 10) + lines.map(([t, k, s], i) => show(t, 14.7, text(496, 74 + i * 31, k, 14, C, `font-family="${M}" ${BOLD}`) + text(556, 74 + i * 31, s, 14, "#e6f0ff", `font-family="${M}"`))).join(""));
+}
+
+/* 3. eSign: documents on rails, and a switch that changes track */
+{
+  const T = 18, { show, loop, turn } = kit(T), C = HUE.amber;
+  const page = `<rect x="-12" y="-16" width="24" height="32" rx="3" fill="#fff"/><path d="M-7-8H7M-7-2H7" stroke="#9db7ae" stroke-width="2.500"/>`;
+  const signed = `<path d="M-7 8c3-7 5 4 7-2s3 3 7-1" stroke="#1668c7" stroke-width="2.500" fill="none"/>`;
+  const doc = (t, way) => {
+    const A = way !== "b", y = A ? 112 : 252, end = way === "fail" ? 640 : 852, f = [[0, "40 182"], [t, "40 182"], [t + 1, "330 182"], [t + 1.5, `440 ${y}`], [t + 2.1, `640 ${y}`], ...(way === "fail" ? [[t + 2.7, `640 ${y + 70}`]] : [[t + 2.8, `${end} ${y}`]])];
+    const out = way === "fail" ? t + 2.7 : t + 2.8;
+    return `<g opacity="0">${loop("opacity", [[0, 0], [t, 0], [t + 0.15, 1], [out - 0.2, 1], [out, 0]])}<g transform="translate(40 182)">${turn("translate", f)}${page}${way === "fail" ? "" : `<g opacity="0">${loop("opacity", [[0, 0], [t + 2.1, 0], [t + 2.2, 1]])}${signed}</g>`}</g></g>`;
+  };
+  const docs = [[0, "a"], [1, "a"], [2.2, "fail"], [3.2, "fail"], [4.2, "fail"], [7, "b"], [8, "b"], [9, "b"], [10, "b"], [12, "a"], [13.6, "a"], [14.6, "a"]].map((d) => doc(...d)).join("");
+  const server = (y, name, bad) => box(588, y - 34, 104, 68, "#2c6b5e", 8) + (bad ? show(4.2, 11.8, box(588, y - 34, 104, 68, "#e5533d", 8)) : "") + text(640, y - 42, name, 15, "#fff", `${MID} ${BOLD}`);
+  const status = [[0, 4.2, "All documents go to Provider A"], [4.2, 6.9, "Provider A is failing. Failures are counted"], [6.9, 11.8, "Limit reached: the switch flips to Provider B"], [11.8, 14, "One trial document tests Provider A"], [14, 18, "The trial worked. Back on Provider A"]];
+  save("esign", 380, "#12423a", "Documents travel along a rail to Provider A. When it fails three times, a switch sends them to Provider B. A trial document succeeds and the switch returns.",
+    `<path d="M20 182H330L440 112H870M330 182L440 252H870" stroke="#2f7565" stroke-width="14" fill="none" stroke-linejoin="round"/><path d="M20 182H330L440 112H870M330 182L440 252H870" stroke="#7fc0ae" stroke-width="2.500" stroke-dasharray="2 10" fill="none"/>` +
+    server(112, "Provider A", 1) + server(252, "Provider B") + docs +
+    `<g transform="translate(330 182)"><circle r="21" fill="${C}"/><g>${turn("rotate", [[0, -32], [6.7, -32], [7, 32], [12.6, 32], [12.9, -32]])}<path d="M0 0H58" stroke="${C}" stroke-width="9" stroke-linecap="round"/></g><circle r="7" fill="#12423a"/></g>` +
+    text(330, 236, "Circuit breaker", 14, "#fff", `${MID} ${BOLD}`) +
+    text(30, 60, "Failures", 14, "#bfe3d8") + [0, 1, 2].map((i) => `<circle cx="${112 + i * 26}" cy="55" r="9" fill="#2f7565"/>` + show(4.4 + i, 14.6, `<circle cx="${112 + i * 26}" cy="55" r="9" fill="#ff6b52"/>`)).join("") +
+    status.map(([a, b, s], i) => show(a, b, text(440, 340, s, 19, "#fff", `${MID} ${BOLD}`), i ? 0 : 1)).join(""));
+}
+
+/* 4. BookNest: a real shelf, and a duplicate that bounces off it */
+{
+  const { show, move, loop } = kit(14), V = "#6b45d6", ink = "#2c1b52";
+  const spine = (h, c, title) => `<rect x="0" y="${-h}" width="40" height="${h}" rx="3" fill="${c}"/><rect x="0" y="${-h + 14}" width="40" height="4" fill="#fff" opacity="0.600"/><text transform="translate(25 -12) rotate(-90)" font-size="12.500" font-weight="700" fill="#fff">${title}</text>`;
+  const fixed = [[60, 132, "#e0567a", "Dracula"], [104, 150, "#1f8fb8", "Frankenstein"], [148, 124, "#d98a1c", "Gitanjali"]];
+  const book = spine(144, V, "Meditations"), from = "440 330", slot = "196 218";
+  const log = [[1.6, "POST /api/shelf", ink], [2.6, "201 saved", "#0f7a4f"], [5.8, "POST /api/shelf", ink], [7, "409 already on shelf", "#c22e4b"], [10, "PATCH /api/shelf/7", ink], [10.8, "200 reading", "#0f7a4f"]];
+  save("booknest", 380, "#efe8ff", "A book flies onto a shelf and is saved. A second click sends it again, and the shelf bounces the duplicate back with a 409.",
+    text(40, 44, "My shelf", 20, ink, BOLD) + `<path d="M36 224H500" stroke="#8a6a4a" stroke-width="12" stroke-linecap="round"/>` +
+    fixed.map(([x, h, c, t]) => `<g transform="translate(${x} 218)">${spine(h, c, t)}</g>`).join("") +
+    `<g opacity="0">${loop("opacity", [[0, 0], [1.4, 0], [1.5, 1], [13.6, 1], [14, 0]])}${move([[0, from], [1.5, from], [2, "330 190"], [2.6, slot]], book)}</g>` +
+    `<g opacity="0">${loop("opacity", [[0, 0], [5.6, 0], [5.7, 0.75], [7.6, 0.75], [8.2, 0]])}${move([[0, from], [5.7, from], [6.3, "330 190"], [6.9, "240 214"], [7.4, "350 210"], [8.2, "420 350"]], book)}</g>` +
+    show(10.6, 13.7, `<path d="M206 66h20v34l-10-8-10 8z" fill="${HUE.mint}"/>` + text(236, 84, "Reading", 14, ink, BOLD)) +
+    box(66, 268, 330, 76, "#fff", 10) + text(86, 300, "Meditations", 16, ink, BOLD) + text(86, 324, "Marcus Aurelius", 13.5, "#6d5f92") + box(268, 286, 108, 40, V, 8) + text(322, 311, "Add", 15, "#fff", `${MID} ${BOLD}`) +
+    move([[0, "420 360"], [0.8, "420 360"], [1.3, "334 316"], [4.8, "334 316"], [5.4, "334 316"], [9, "334 316"], [9.6, "216 160"], [13.4, "216 160"]], `<path d="M0 0v22l6-5 4 9 5-2-4-9h8z" fill="${ink}" stroke="#fff" stroke-width="2"/>`) +
+    [1.4, 5.6].map((t) => show(t, t + 0.6, `<circle cx="334" cy="316" r="17" fill="none" stroke="${ink}" stroke-width="3"/>`)).join("") +
+    box(540, 36, 304, 308, ink, 10) + text(562, 68, "What the server says", 14, "#c9bcf2") +
+    log.map(([t, s, c], i) => show(t, 13.7, box(560, 84 + i * 42, 264, 34, c === ink ? "#46317a" : "#fff", 6) + text(574, 106 + i * 42, s, 14, c === ink ? "#fff" : c, `font-family="${M}" ${c === ink ? "" : BOLD}`))).join(""));
+}
+
+/* 5. TenMoves: two screens and a referee between them */
+{
+  const { show, move, loop } = kit(14), S = 32, Y = 74, M1 = HUE.mint;
+  const G = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+  const at = (X, sq) => `${X + (sq.charCodeAt(0) - 97) * S + S / 2} ${Y + (8 - sq[1]) * S + S / 2}`;
+  const piece = (g, w) => `<text y="10" font-size="27" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI Symbol','Apple Symbols',sans-serif" fill="${w ? "#fff" : "#17143a"}" stroke="#17143a" stroke-width="${w ? 1 : 0}">${G[g]}\uFE0E</text>`;
+  const board = (X, moves) => {
+    let o = "";
+    for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) o += box(X + f * S, Y + r * S, S, S, (r + f) % 2 ? "#6f62c9" : "#ddd8fb", 0);
+    "r.bqkbnr/pppp.ppp/..n...../....p.../....P.../.....N../PPPP.PPP/RNBQKB.R".split("/").forEach((row, r) => [...row].forEach((c, f) => {
+      const sq = "abcdefgh"[f] + (8 - r); if (c === ".") return;
+      const b = piece(c.toLowerCase(), c < "a");
+      o += moves[sq] ? move(moves[sq].map(([t, s]) => [t, at(X, s)]), b) : `<g transform="translate(${at(X, sq)})">${b}</g>`;
+    }));
+    return o;
+  };
+  const L = 28, R = 596, packet = (t, a, b, c) => `<g opacity="0">${loop("opacity", [[0, 0], [t, 0], [t + 0.1, 1], [t + 0.9, 1], [t + 1, 0]])}${move([[0, `${a} 202`], [t, `${a} 202`], [t + 1, `${b} 202`]], `<circle r="9" fill="${c}"/>`)}</g>`;
+  save("tenmoves", 380, "#201b56", "Two chess boards with a server between them. A legal bishop move is checked, saved and appears on the other board. An illegal move snaps back and the other board never sees it.",
+    text(L, 50, "White’s screen", 16, "#fff", BOLD) + text(R, 50, "Black’s screen", 16, "#fff", BOLD) +
+    `<path d="M288 202H592" stroke="#5a50a8" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>` +
+    board(L, { f1: [[0, "f1"], [1, "f1"], [1.6, "b5"], [13.6, "b5"], [13.9, "f1"]], a1: [[0, "a1"], [7.4, "a1"], [8, "a5"], [10.2, "a5"], [10.5, "a1"]] }) + board(R, { f1: [[0, "f1"], [4.4, "f1"], [5, "b5"], [13.6, "b5"], [13.9, "f1"]] }) +
+    packet(1.7, 292, 380, "#fff") + packet(3.5, 500, 590, M1) + packet(8.1, 292, 380, "#fff") + packet(9.3, 380, 292, "#ff6b6b") +
+    box(376, 152, 128, 100, "#fff", 12) + show(2.7, 6.6, box(376, 152, 128, 100, M1, 12)) + show(9.1, 12, box(376, 152, 128, 100, "#ff8f8f", 12)) +
+    text(440, 186, "Server", 17, "#201b56", `${MID} ${BOLD}`) + show(0, 2.7, text(440, 214, "referee", 14, "#201b56", MID), 1) + show(2.7, 6.6, text(440, 210, "Bb5: legal,", 14, "#201b56", MID) + text(440, 230, "saved", 14, "#201b56", MID)) + show(6.6, 9.1, text(440, 214, "referee", 14, "#201b56", MID)) + show(9.1, 14, text(440, 210, "Ra5: not", 14, "#201b56", MID) + text(440, 230, "White’s turn", 14, "#201b56", MID)) +
+    [[0, 7, "A legal move reaches both screens"], [7, 14, "An illegal move goes back, and Black never sees it"]].map(([a, b, s], i) => show(a, b, text(440, 360, s, 18, "#fff", `${MID} ${BOLD}`), i ? 0 : 1)).join(""));
+}
+
+/* Awards, as a row of medals */
+{
+  const items = [["1st", "GIH Hackathon", "Winner", "amber"], ["2nd", "Nest Hackathon", "Runner-up, regional", "cyan"], ["4th", "Intercollege", "Coding competition", "coral"], ["3rd", "Department", "B.Tech IT, CGPA 8.6", "violet"], ["3520", "TCS CodeVita", "Global rank, season 11", "mint"], ["1000+", "LeetCode", "Problems solved", "amber"], ["1500+", "Code Studio", "Problems solved", "cyan"], ["4.73", "Coding Ninjas", "Mentor rating of 5", "coral"]];
+  save("awards", 420, "#17143a", items.map((i) => i.slice(0, 3).join(" ")).join(". "), items.map(([big, a, b, c], i) => {
+    const x = 116 + (i % 4) * 216, y = 84 + (i >> 2) * 200, h = HUE[c];
+    const teeth = Array.from({ length: 48 }, (_, k) => { const r = k % 2 ? 50 : 56, q = (k * Math.PI) / 24; return `${n(x + r * Math.cos(q))},${n(y + r * Math.sin(q))}`; }).join(" ");
+    return `<path d="M${x - 26} ${y + 36}l-9 36 17-7 11 13 7-30 7 30 11-13 17 7-9-36z" fill="${h}" opacity="0.550"/><polygon points="${teeth}" fill="${h}"/><circle cx="${x}" cy="${y}" r="41" fill="#17143a"/><g><animateTransform attributeName="transform" type="rotate" from="0 ${x} ${y}" to="360 ${x} ${y}" dur="14s" begin="-${i * 1.7}s" repeatCount="indefinite"/><circle cx="${x}" cy="${y}" r="35" fill="none" stroke="${h}" stroke-width="2.500" stroke-dasharray="150 70" stroke-linecap="round"/></g>` +
+      text(x, y + 7, big, big.length > 4 ? 16 : 20, "#fff", `${MID} ${BOLD}`) + text(x, y + 100, a, 16, "#fff", `${MID} ${BOLD}`) + text(x, y + 121, b, 13, "#bdb6ea", MID);
+  }).join(""));
+}
+
+/* Link buttons */
+const icons = { portfolio: ["Portfolio", 134, "coral", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>'], linkedin: ["LinkedIn", 130, "cyan", '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M16 4.500a4 4 0 0 1 0 7M18 14.500c3 1 4 3 4 6.500"/>'], email: ["Email", 106, "amber", '<rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M3 6l9 7 9-7"/>'], leetcode: ["LeetCode", 132, "violet", '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>'], resume: ["Resume", 122, "mint", '<path d="M5 2.500h9l5 5v14H5zM14 2.500v5h5M8.500 12h7M8.500 16h7"/>'] };
+for (const [k, [label, w, c, d]] of Object.entries(icons))
+  writeFileSync(`assets/btn-${k}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="38" viewBox="0 0 ${w} 38" role="img" aria-label="${label}">${box(0, 0, w, 38, HUE[c], 19)}<g transform="translate(13 9) scale(.84)" fill="none" stroke="#17143a" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round">${d}</g><text x="41" y="24" font-family="${F}" font-size="14" font-weight="700" fill="#17143a">${label}</text></svg>`);
 console.log("Built");
