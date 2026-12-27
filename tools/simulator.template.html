@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How my projects work: Adarsh Chaurasiya</title>
+<style>
+:root { color-scheme: light dark; --page:#e9eee8; --ink:#1b2a23; --soft:#4e6056; --edge:#b3c0b6; --card:#fff; --board:#1f4a3a; --accent:#1f5a45; --on:#fff; }
+@media (prefers-color-scheme: dark) { :root { --page:#121d18; --ink:#eaf0eb; --soft:#a8b8ae; --edge:#3a4d43; --card:#1c2a23; --board:#1f4a3a; --accent:#f2c14e; --on:#1b2a23; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.55 Verdana, "DejaVu Sans", Geneva, sans-serif; }
+.wrap { max-width:960px; margin:0 auto; padding:32px 18px 64px; }
+h1,h2 { font-family:Georgia, "DejaVu Serif", serif; font-weight:400; line-height:1.15; margin:0; }
+h1 { font-size:clamp(1.8rem,5vw,2.7rem); } h2 { font-size:1.6rem; }
+.lead,.note { color:var(--soft); max-width:68ch; } .note { font-size:.86rem; }
+a { color:inherit; text-underline-offset:3px; }
+button { font:inherit; font-size:.92rem; color:var(--ink); background:var(--card); border:1px solid var(--edge); border-radius:4px; padding:9px 14px; cursor:pointer; text-align:left; }
+button[aria-selected=true], button[aria-pressed=true] { background:var(--accent); color:var(--on); border-color:var(--accent); }
+button:disabled { opacity:.55; cursor:default; }
+:focus-visible { outline:3px solid #d08a1d; outline-offset:2px; }
+.tabs,.choices { display:flex; flex-wrap:wrap; gap:8px; } .tabs { margin:24px 0 32px; }
+.choices { margin:16px 0; }
+.stage { background:var(--board); border-radius:6px; overflow-x:auto; }
+.stage svg { display:block; width:100%; min-width:640px; }
+.stage text { text-anchor:middle; }
+.node rect { fill:#efe6cc; transition:fill .25s; } .node text { fill:#1b2a23; }
+.node.on rect { fill:#f2c14e; } .node.bad rect { fill:#f0a08e; } .node.ok rect { fill:#a9dbb0; } .node.off rect { fill:#8fa79b; }
+.node .name { font-size:16px; font-weight:700; } .node .sub { font-size:12px; }
+.now { min-height:3.2em; margin:14px 0; font-size:1.08rem; font-weight:700; }
+.log { margin:0; padding-left:28px; color:var(--soft); } .log li { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>How my projects work</h1>
+  <p class="lead">Five working models of things I have built. Pick one, then change what happens. <a href="https://github.com/AdarshChauarsiya">Back to my GitHub profile</a></p>
+  <div class="tabs" role="tablist" aria-label="Projects"></div>
+  <main role="tabpanel" id="panel" aria-labelledby="title">
+    <h2 id="title"></h2>
+    <p class="lead" id="intro"></p>
+    <div class="choices"></div>
+    <div class="stage" tabindex="0" aria-label="Diagram"><svg viewBox="0 0 880 330" role="img" aria-labelledby="title"></svg></div>
+    <p class="now" role="status"></p>
+    <ol class="log"></ol>
+  </main>
+  <p class="note">These are simplified models with made-up data. They run in your browser and call no real service.</p>
+</div>
+<script>
+const { scenarios, NW, NH, PAWN } = __DATA__;
+const $ = (q) => document.querySelector(q);
+const svg = $("svg"), now = $(".now"), log = $(".log"), tabs = $(".tabs"), choices = $(".choices");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let scene, pawn, run = 0, timer;
+
+const button = (parent, text, onclick) => {
+  const b = document.createElement("button");
+  b.textContent = text; b.onclick = onclick; parent.append(b);
+  return b;
+};
+const mid = (k) => { const n = scene.nodes[k]; return [n.x + NW / 2, n.y + (n.h ?? NH) / 2]; };
+
+function paint(key, look, sub) {
+  const g = svg.querySelector(`[data-k="${key}"]`);
+  g.setAttribute("class", "node " + look);
+  if (sub !== undefined) g.querySelector(".sub").textContent = sub;
+}
+function draw() {
+  svg.innerHTML = `<g stroke="#7fa592" stroke-width="2.5">${scene.edges.map(([a, b]) => `<path d="M${mid(a)}L${mid(b)}"/>`).join("")}</g>` +
+    Object.entries(scene.nodes).map(([k, n]) => {
+      const h = n.h ?? NH, cx = n.x + NW / 2, cy = n.y + h / 2;
+      return `<g class="node" data-k="${k}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${h}" rx="3"/><text class="name" x="${cx}" y="${cy - 4}"></text><text class="sub" x="${cx}" y="${cy + 16}"></text></g>`;
+    }).join("") + `<g id="pawn" visibility="hidden">${PAWN}</g>`;
+  for (const [k, n] of Object.entries(scene.nodes)) {
+    svg.querySelector(`[data-k="${k}"] .name`).textContent = n.label;
+    paint(k, "", n.sub);
+  }
+  pawn = $("#pawn");
+}
+async function travel(from, to, id) {
+  const [a, b] = [mid(from), mid(to)].map(([x, y]) => [x - NW / 2, y]); // rest on the left edge, clear of the label
+  const stage = $(".stage");
+  stage.scrollTo({ left: (b[0] + NW / 2) / 880 * stage.scrollWidth - stage.clientWidth / 2, behavior: calm.matches ? "auto" : "smooth" });
+  pawn.setAttribute("visibility", "visible");
+  const start = performance.now(), ms = calm.matches ? 0 : 750;
+  for (;;) {
+    if (id !== run) return;
+    const t = ms ? Math.min(1, (performance.now() - start) / ms) : 1, e = t * t * (3 - 2 * t);
+    pawn.setAttribute("transform", `translate(${a[0] + (b[0] - a[0]) * e} ${a[1] + (b[1] - a[1]) * e})`);
+    if (t === 1) return;
+    await new Promise(requestAnimationFrame);
+  }
+}
+// Plays steps in order. Returns false if the visitor started something else.
+async function play(steps, pause = 1500, keep = false) {
+  const id = ++run;
+  if (!keep) log.replaceChildren();
+  now.textContent = "";
+  for (const [from, to, text, set] of steps) {
+    now.textContent = text;
+    const lit = [from, to].filter((k) => svg.querySelector(`[data-k="${k}"]`).getAttribute("class").trim() === "node");
+    lit.forEach((k) => paint(k, "on"));
+    await travel(from, to, id);
+    if (id !== run) return false;
+    lit.forEach((k) => paint(k, ""));
+    for (const [k, [look, sub]] of Object.entries(set ?? {})) paint(k, look, sub);
+    const li = document.createElement("li"); li.textContent = text; log.append(li);
+    await wait(pause);
+    if (id !== run) return false;
+  }
+  return true;
+}
+
+function choose(c, b) {
+  choices.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  draw();
+  play(c.steps);
+}
+
+// The eSign model is a real circuit breaker rather than a script.
+function breaker() {
+  const LIMIT = 3, PAUSE = 8;
+  let up = true, state = "closed", failures = 0, retryAt = 0, busy = false;
+  const send = button(choices, "Send a document", go);
+  const toggle = button(choices, "Break Provider A", () => {
+    up = !up;
+    toggle.textContent = up ? "Break Provider A" : "Repair Provider A";
+    show();
+    now.textContent = up ? "Provider A is repaired. The breaker does not know yet." : "Provider A is down. Send documents to see what happens.";
+  });
+  const left = () => Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+  function show() {
+    paint("a", up ? "ok" : "bad", up ? "primary, healthy" : "primary, down");
+    paint("b", state === "open" ? "ok" : "", state === "open" ? "taking traffic" : "standby");
+    const sub = { closed: `closed, ${failures} of ${LIMIT} failures`, open: left() ? `open, retry in ${left()}s` : "open, ready to retry", half: "half open, testing A" }[state];
+    paint("brk", { closed: "ok", open: "bad", half: "on" }[state], sub);
+    paint("redis", "", `state: ${state === "half" ? "half open" : state}`);
+  }
+  async function go() {
+    if (busy) return;
+    busy = send.disabled = true;
+    const begin = [["app", "orch", "A document needs a signature"], ["orch", "brk", "Which provider should take it?"]];
+    let ok = await play(begin, 250);
+    if (ok) {
+      if (state === "open" && !left()) { state = "half"; show(); }
+      if (state === "open") {
+        ok = await play([["brk", "b", "The breaker is open, so A is skipped. Provider B sends the signing link at once"]], 300, true);
+      } else {
+        const trial = state === "half";
+        ok = await play([["brk", "a", trial ? "The pause is over. One trial request goes to Provider A" : "The breaker is closed, so Provider A gets the request"]], 300, true);
+        if (ok && up) {
+          state = "closed"; failures = 0;
+          now.textContent = trial ? "The trial worked. The breaker is closed and A is primary again." : "Provider A sent the signing link.";
+        } else if (ok) {
+          failures = trial ? LIMIT : failures + 1;
+          const opened = failures >= LIMIT;
+          if (opened) { state = "open"; retryAt = Date.now() + PAUSE * 1000; }
+          show();
+          ok = await play([["brk", "b", opened ? `Provider A failed${trial ? " the trial" : ` ${LIMIT} times`}. The breaker opens and B takes this document` : `Provider A timed out (${failures} of ${LIMIT}). B takes this document instead`]], 300, true);
+        }
+      }
+    }
+    if (ok) { show(); busy = send.disabled = false; }
+  }
+  draw(); show();
+  now.textContent = "Send one document, then break Provider A and send three more.";
+  timer = setInterval(() => { if (state === "open") show(); }, 500);
+}
+
+function open(s, focus) {
+  run++; clearInterval(timer);
+  scene = s;
+  tabs.querySelectorAll("button").forEach((b, i) => {
+    const on = scenarios[i] === s;
+    b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  $("#title").textContent = s.title; $("#intro").textContent = s.intro;
+  choices.replaceChildren(); log.replaceChildren(); now.textContent = "";
+  if (s.live) return breaker();
+  s.choices.forEach((c) => { const b = button(choices, c.label, () => choose(c, b)); });
+  choose(s.choices[0], choices.firstChild);
+}
+scenarios.forEach((s) => {
+  const b = button(tabs, s.title, () => { history.replaceState(null, "", "#" + s.id); open(s); });
+  b.role = "tab"; b.setAttribute("aria-controls", "panel");
+});
+tabs.onkeydown = (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (step) open(scenarios[(scenarios.indexOf(scene) + step + scenarios.length) % scenarios.length], true);
+};
+const fromHash = () => open(scenarios.find((s) => "#" + s.id === location.hash) ?? scenarios[0]);
+addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+</body>
+</html>
