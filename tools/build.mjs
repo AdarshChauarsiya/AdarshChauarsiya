@@ -34,11 +34,42 @@ for (const [name, c] of Object.entries(themes)) {
   const save = (file, w, h, alt, body, bg = c.bg) => writeFileSync(`assets/${file}-${name}.svg`,
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">${bg ? box(0, 0, w, h, bg, 0) : ""}${body}</svg>`);
 
-  // Header: one quiet voice line
-  save("wave", 880, 64, "A gentle sound wave", Array.from({ length: 110 }, (_, i) => {
-    const env = Math.sin((i / 109) * Math.PI), a = 3 + 22 * env * Math.abs(Math.sin(i * 0.33)), b = 3 + 22 * env * Math.abs(Math.sin(i * 0.33 + 1.1));
-    return `<rect x="${i * 8 + 2}" width="3" rx="1.5" y="${n(32 - a)}" height="${n(a * 2)}" fill="${c.accent}" opacity="${n(0.25 + 0.6 * env)}">${anim("height", 6, `${n(a * 2)};${n(b * 2)};${n(a * 2)}`)}${anim("y", 6, `${n(32 - a)};${n(32 - b)};${n(32 - a)}`)}</rect>`;
-  }).join(""), "");
+  // Hero: what I build, one phrase at a time, over a quiet wave
+  {
+    const phrases = ["Voice agents that book appointments", "Document and eSign platforms", "AI tools that pick the right API", "Real-time apps with React and Node.js"], D = 12, q = 1 / phrases.length;
+    save("hero", 880, 120, "I build voice agents, document and eSign platforms, AI tools and real-time web apps",
+      Array.from({ length: 110 }, (_, i) => {
+        const env = Math.sin((i / 109) * Math.PI), a = 2 + 14 * env * Math.abs(Math.sin(i * 0.33)), b = 2 + 14 * env * Math.abs(Math.sin(i * 0.33 + 1.1));
+        return `<rect x="${i * 8 + 2}" width="3" rx="1.5" y="${n(96 - a)}" height="${n(a * 2)}" fill="${c.accent}" opacity="${n(0.15 + 0.45 * env)}">${anim("height", 6, `${n(a * 2)};${n(b * 2)};${n(a * 2)}`)}${anim("y", 6, `${n(96 - a)};${n(96 - b)};${n(96 - a)}`)}</rect>`;
+      }).join("") +
+      label(440, 26, "I BUILD", c.accent, 13).replace("<text ", '<text letter-spacing="3" font-weight="600" ') +
+      phrases.map((t, i) => { const s = i * q, e = s + q; return `<g opacity="0">${anim("opacity", D, "0;0;1;1;0;0", `0;${n(s)};${n(s + 0.03)};${n(e - 0.03)};${n(e)};1`)}<g>${go(D, "0 8;0 8;0 0;0 0;0 -8;0 -8", `0;${n(s)};${n(s + 0.03)};${n(e - 0.03)};${n(e)};1`)}${label(440, 60, t, c.ink, 26).replace("<text ", '<text font-weight="600" ')}</g></g>`; }).join(""), "");
+  }
+
+  // KarmaX: an agent chains tool calls, then answers
+  {
+    const ring = [["Web", 200, 24], ["Wiki", 318, 50], ["arXiv", 352, 112], ["Weather", 300, 172], ["Loans", 200, 182], ["Dictionary", 92, 172], ["Webpage", 50, 112], ["+9 more", 84, 50]];
+    const D = 9, hops = [1, 3, 6, 4], pts = ["200 104"], times = ["0"];
+    hops.forEach((h, i) => { const [, x, y] = ring[h]; const t = 0.06 + i * 0.2; pts.push("200 104", `${x} ${y}`, "200 104"); times.push(n(t), n(t + 0.08), n(t + 0.16)); });
+    pts.push("200 104"); times.push("1");
+    const lit = (i) => { const k = hops.indexOf(i); if (k < 0) return ""; const t = 0.06 + k * 0.2 + 0.08; return `<rect x="${ring[i][1] - 40}" y="${ring[i][2] - 14}" width="80" height="28" rx="14" fill="none" stroke="${c.accent}" stroke-width="2" opacity="0">${anim("opacity", D, "0;0;1;0;0", `0;${n(t - 0.02)};${n(t)};${n(t + 0.1)};1`)}</rect>`; };
+    save("karmax", 400, 210, "An AI agent calls web search, weather, webpage reader and loan tools in a chain before answering",
+      ring.map(([, x, y]) => `<path d="M200 104L${x} ${y}" stroke="${c.line}" stroke-width="1.2" stroke-dasharray="3 4"/>`).join("") +
+      ring.map(([t, x, y], i) => box(x - 40, y - 14, 80, 28, c.card, 14, `stroke="${c.line}"`) + label(x, y + 4.5, t, c.ink, 12) + lit(i)).join("") +
+      `<circle r="5" fill="${c.accent}">${go(D, pts.join(";"), times.join(";"))}</circle>` +
+      `<circle cx="200" cy="104" r="30" fill="none" stroke="${c.accent}">${anim("r", 2, "30;42")}${anim("opacity", 2, "0.6;0")}</circle><circle cx="200" cy="104" r="30" fill="${c.accent}"/>` + label(200, 101, "Agent", c.card, 13).replace("<text ", '<text font-weight="600" ') + label(200, 117, "LangGraph", c.card, 10));
+  }
+
+  // TeamFlow: a ticket moves across the board and waits for a manager's approval
+  {
+    const D = 9, cols = [["To do", 14], ["Review", 144], ["Done", 274]];
+    const card = (x, y, id, w = 112, op = 1) => `<g opacity="${op}">${box(x, y, w, 34, c.card, 6, `stroke="${c.line}"`)}<rect x="${x + 8}" y="${y + 9}" width="${w - 50}" height="5" rx="2.5" fill="${c.soft}"/><rect x="${x + 8}" y="${y + 20}" width="${w - 70}" height="5" rx="2.5" fill="${c.soft}"/><text x="${x + w - 8}" y="${y + 25}" font-size="9" text-anchor="end" fill="${c.ink}" opacity="0.7">${id}</text></g>`;
+    save("teamflow", 400, 210, "A change request moves from To do to Review, a manager approves it, and it moves to Done",
+      cols.map(([t, x]) => box(x, 10, 112, 190, c.soft, 10, 'opacity="0.55"') + `<text x="${x + 12}" y="32" font-size="12.5" font-weight="600" fill="${c.ink}">${t}</text>`).join("") +
+      card(14, 84, "TEAM-102") + card(14, 126, "TEAM-104") + card(144, 126, "TEAM-99") + card(274, 84, "TEAM-97") + card(274, 126, "TEAM-95") +
+      `<g>${go(D, "0 0;0 0;130 0;130 0;260 0;260 0;260 0", "0;0.1;0.22;0.6;0.72;0.95;1")}${anim("opacity", D, "1;1;0", "0;0.95;1")}<g transform="translate(14 42)">${box(0, 0, 112, 34, c.card, 6, `stroke="${c.accent}" stroke-width="2"`)}<text x="8" y="14" font-size="10" font-weight="600" fill="${c.accent}">CMR</text><rect x="8" y="21" width="38" height="5" rx="2.5" fill="${c.soft}"/><text x="104" y="25" font-size="9" text-anchor="end" fill="${c.ink}">TEAM-101</text></g></g>` +
+      `<g opacity="0">${anim("opacity", D, "0;0;1;1;0;0", "0;0.3;0.34;0.58;0.62;1")}${box(150, 82, 100, 26, c.accent, 13)}<path d="M162 95l4 4 8-8" stroke="${c.card}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${label(208, 99.5, "Approved", c.card, 12)}</g>`);
+  }
 
   // Voice agent: a short conversation that ends in a booking
   {
@@ -57,13 +88,6 @@ for (const [name, c] of Object.entries(themes)) {
   }
 
   // Chatbot: one model, five tools
-  const tools = [["Weather", 200, 30], ["Loans", 326, 78], ["Papers", 288, 168], ["Wiki", 112, 168], ["Web", 74, 78]];
-  save("chatbot", 400, 200, "A model connected to five tools, calling them one at a time",
-    tools.map(([, x, y]) => `<path d="M200 102L${x} ${y}" stroke="${c.line}" stroke-width="1.5"/>`).join("") +
-    `<circle r="5" fill="${c.accent}">${go(8, "200 102;326 78;200 102;200 30;200 102;200 102", "0;0.18;0.36;0.54;0.72;1")}</circle>` +
-    tools.map(([t, x, y]) => box(x - 36, y - 15, 72, 30, c.card, 15, `stroke="${c.line}"`) + label(x, y + 5, t, c.ink)).join("") +
-    `<circle cx="200" cy="102" r="29" fill="${c.accent}"/>` + label(200, 107, "Model", c.card, 14));
-
   // eSign: documents move to the backup when the first provider fails
   const doc = `<rect x="-8" y="-11" width="16" height="22" rx="2" fill="${c.card}" stroke="${c.accent}" stroke-width="1.5"/><path d="M-4-4h8M-4 1h8" stroke="${c.line}" stroke-width="1.5"/>`;
   const send = (y, t) => { const k = (s) => n((t + s) / 9); return `<g transform="translate(-20 100)">${go(9, `-20 100;-20 100;140 100;200 ${y};420 ${y};420 ${y}`, `0;${k(0)};${k(0.8)};${k(1.2)};${k(2.2)};1`)}${doc}</g>`; };
@@ -92,7 +116,7 @@ for (const [name, c] of Object.entries(themes)) {
 
   // Tools: a soft highlight moves from row to row
   {
-    const rows = [["Languages", I.code, ["JavaScript", "Python", "Java", "C++", "SQL"]], ["Backend", I.server, ["Node.js", "Express", "FastAPI", "Kafka", "Camunda"]], ["AI and voice", I.mic, ["LangGraph", "LiveKit", "Speech to text", "Text to speech"]], ["Data", I.data, ["PostgreSQL", "MongoDB", "Redis", "MySQL"]], ["Cloud", I.cloud, ["AWS", "Docker", "Jenkins", "Grafana"]], ["Frontend", I.screen, ["React", "HTML", "CSS"]]];
+    const rows = [["Languages", I.code, ["JavaScript", "Python", "Java", "C++", "SQL"]], ["Backend", I.server, ["Node.js", "Express", "FastAPI", "Kafka", "Camunda", "Socket.IO"]], ["AI and voice", I.mic, ["LangGraph", "LiveKit", "Groq", "Sarvam", "scikit-learn"]], ["Data", I.data, ["PostgreSQL", "MongoDB", "Redis", "MySQL"]], ["Cloud", I.cloud, ["AWS", "Docker", "Jenkins", "Grafana", "Render"]], ["Frontend", I.screen, ["React", "Vite", "Tailwind CSS", "Zustand", "Recharts"]]];
     const D = 12;
     save("tools", 880, 20 + rows.length * 54, rows.map((r) => `${r[0]}: ${r[2].join(", ")}`).join(". "), rows.map(([name, d, list], r) => {
       const y = 18 + r * 54; let x = 232;
