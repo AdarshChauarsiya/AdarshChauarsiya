@@ -94,7 +94,7 @@ One API for document signing. If a provider fails, a circuit breaker moves traff
 
 ## Experience
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" alt="Software Engineer SDE-1 at Rupeek Fintech since September 2025: built the instant loan renewal workflow (renewals went from 2 to 3 days to 2 to 3 hours), the release-call voice agent, and circuit-breaker failover for eSign; mentors interns. Software Engineering Intern at Rupeek, April to August 2025: built a LangGraph chatbot and the eSign service; joined full time. DSA and ML Mentor at Coding Ninjas, January to May 2024: resolved about 600 doubts, rated 4.73 of 5. Machine Learning Intern at The Sparks Foundation, November 2023 to January 2024: regression and NLP models." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" alt="Software Engineer SDE-1 at Rupeek Fintech since September 2025: built the document service, a template engine that fills loan agreements and letters and renders them to PDF with Puppeteer; built the instant loan renewal workflow (renewals went from 2 to 3 days to 2 to 3 hours), the release-call voice agent, and circuit-breaker failover for eSign; mentors interns. Software Engineering Intern at Rupeek, April to August 2025: built a LangGraph chatbot and the eSign service; joined full time. DSA and ML Mentor at Coding Ninjas, January to May 2024: resolved about 600 doubts, rated 4.73 of 5. Machine Learning Intern at The Sparks Foundation, November 2023 to January 2024: regression and NLP models." width="100%"></picture>
 
 ## Tech stack
 

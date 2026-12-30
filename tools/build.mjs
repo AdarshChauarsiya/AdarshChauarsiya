@@ -94,11 +94,13 @@ for (const [name, c] of Object.entries(themes)) {
   {
     const jobs = [
       ["Software Engineer (SDE-1)", "Rupeek Fintech, Bengaluru", "Sep 2025 to now", "Renewals: 2 to 3 days down to 2 to 3 hours", [
+        "Built the document service: a template engine that fills loan agreements and letters with loan data",
+        "Render the filled templates to PDF with Puppeteer (headless Chrome), ready to send for eSign",
+        "Designed circuit-breaker failover for the eSign platform, with shared state in Redis",
         "Built the instant loan renewal workflow that closes the old loan and opens the new one",
         "Built the voice agent for release calls; leading the renewal voice bot integration",
-        "Designed circuit-breaker failover for the eSign platform, with shared state in Redis",
         "Mentor interns through onboarding, knowledge transfer and code review"],
-        ["Node.js", "Python", "LangGraph", "LiveKit", "Kafka", "Camunda", "Redis", "MongoDB", "AWS"]],
+        ["Node.js", "Puppeteer", "Python", "LangGraph", "LiveKit", "Kafka", "Camunda", "Redis", "MongoDB"]],
       ["Software Engineering Intern", "Rupeek Fintech, Bengaluru", "Apr to Aug 2025", "Joined full time as SDE-1", [
         "Built a LangGraph chatbot from scratch, with custom API tools",
         "Built the eSign service teams use to request signatures, track status and get signing links"],
