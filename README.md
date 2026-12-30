@@ -29,12 +29,12 @@ Reads a question, picks from 16 tools (web search, Wikipedia, arXiv, weather, lo
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/AdarshChauarsiya/DevPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/teamflow-dark.svg"><img src="assets/teamflow-light.svg" alt="A change request moving across a Kanban board after approval"></picture></a>
+<a href="https://movie-recommendation-system-1-9e2r.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/movies-dark.svg"><img src="assets/movies-light.svg" alt="Similar films ranked by match score"></picture></a>
 <br><br>
-<b>TeamFlow: project and change management</b><br>
-Tickets, sprints and a drag-and-drop board, plus change requests that need a manager's approval before deploy. Live notifications and an audit log that cannot be edited.<br><br>
-<i>React, Express, MongoDB, Socket.IO, JWT</i><br>
-<a href="https://github.com/AdarshChauarsiya/DevPulse">Code</a>
+<b>CineMatch: movie recommender</b><br>
+Pick a film, blend a few favourites or describe a mood, and get ranked picks from 6,000+ Hollywood and Bollywood titles, each with the reason it matched.<br><br>
+<i>Python, scikit-learn, TF-IDF, Streamlit</i><br>
+<a href="https://movie-recommendation-system-1-9e2r.onrender.com/">Live app</a> &nbsp; <a href="https://github.com/AdarshChauarsiya/Movie_Recommendation_system">Code</a> &nbsp; <a href="https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c">Write-up</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://tenmoves-chess.onrender.com/"><img src="assets/tenmoves.png" alt="TenMoves chess game in progress"></a>
@@ -94,13 +94,7 @@ One API for document signing. If a provider fails, a circuit breaker moves traff
 
 ## Experience
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" alt="Software Engineer (SDE-1) at Rupeek Fintech since September 2025. Software Engineering Intern at Rupeek, April to August 2025. DSA and ML Mentor at Coding Ninjas, January to May 2024. Machine Learning Intern at The Sparks Foundation, November 2023 to January 2024." width="100%"></picture>
-
-At Rupeek I have:
-
-- Automated loan renewals, which now take 2 to 3 hours instead of 2 to 3 days when nothing goes wrong.
-- Designed the document generation and eSign platform, including failover between two providers.
-- Built voice agents that talk to customers and book appointments.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" alt="Software Engineer SDE-1 at Rupeek Fintech since September 2025: built the instant loan renewal workflow (renewals went from 2 to 3 days to 2 to 3 hours), the release-call voice agent, and circuit-breaker failover for eSign; mentors interns. Software Engineering Intern at Rupeek, April to August 2025: built a LangGraph chatbot and the eSign service; joined full time. DSA and ML Mentor at Coding Ninjas, January to May 2024: resolved about 600 doubts, rated 4.73 of 5. Machine Learning Intern at The Sparks Foundation, November 2023 to January 2024: regression and NLP models."" width="100%"></picture>
 
 ## Tech stack
 
@@ -119,7 +113,7 @@ B.Tech in Information Technology, G.L. Bajaj Institute of Technology and Managem
 | Project | What it does |
 |:--|:--|
 | [Tweet sentiment](https://twitter-sentiments-eezg.onrender.com/) | Labels tweets positive, neutral or negative and explains why; 63.9% on the TweetEval test set ([code](https://github.com/AdarshChauarsiya/Twitter_sentiments_)) |
-| [Movie recommender](https://movie-recommendation-system-1-9e2r.onrender.com/) | Suggests similar Bollywood and Hollywood films ([write-up](https://medium.com/@adarshkumarchaurasiya/movie-recommendation-system-bollywood-and-hollywood-using-python-streamlit-and-count-vectorizer-31877398c72c)) |
+| [TeamFlow](https://github.com/AdarshChauarsiya/DevPulse) | Project and change management: tickets, sprints, a Kanban board, manager approvals before deploy, live notifications and an audit log (React, Express, MongoDB, Socket.IO) |
 | [Handwritten digits](https://github.com/AdarshChauarsiya/Digit-Classification-Project) | A neural network, 97.6% accurate on the MNIST test set |
 | [Shopper segments](https://github.com/AdarshChauarsiya/Data-Science-Assignment-eCommerce-Transactions-Dataset) | Groups customers and finds similar ones |
 | [Bank loan dashboard](https://github.com/AdarshChauarsiya/Bank-Loan-Analysis-Tableau) | A Tableau dashboard on 38,576 loan records |

@@ -60,17 +60,6 @@ for (const [name, c] of Object.entries(themes)) {
       `<circle cx="200" cy="104" r="30" fill="none" stroke="${c.accent}">${anim("r", 2, "30;42")}${anim("opacity", 2, "0.6;0")}</circle><circle cx="200" cy="104" r="30" fill="${c.accent}"/>` + label(200, 101, "Agent", c.card, 13).replace("<text ", '<text font-weight="600" ') + label(200, 117, "LangGraph", c.card, 10));
   }
 
-  // TeamFlow: a ticket moves across the board and waits for a manager's approval
-  {
-    const D = 9, cols = [["To do", 14], ["Review", 144], ["Done", 274]];
-    const card = (x, y, id, w = 112, op = 1) => `<g opacity="${op}">${box(x, y, w, 34, c.card, 6, `stroke="${c.line}"`)}<rect x="${x + 8}" y="${y + 9}" width="${w - 50}" height="5" rx="2.5" fill="${c.soft}"/><rect x="${x + 8}" y="${y + 20}" width="${w - 70}" height="5" rx="2.5" fill="${c.soft}"/><text x="${x + w - 8}" y="${y + 25}" font-size="9" text-anchor="end" fill="${c.ink}" opacity="0.7">${id}</text></g>`;
-    save("teamflow", 400, 210, "A change request moves from To do to Review, a manager approves it, and it moves to Done",
-      cols.map(([t, x]) => box(x, 10, 112, 190, c.soft, 10, 'opacity="0.55"') + `<text x="${x + 12}" y="32" font-size="12.5" font-weight="600" fill="${c.ink}">${t}</text>`).join("") +
-      card(14, 84, "TEAM-102") + card(14, 126, "TEAM-104") + card(144, 126, "TEAM-99") + card(274, 84, "TEAM-97") + card(274, 126, "TEAM-95") +
-      `<g>${go(D, "0 0;0 0;130 0;130 0;260 0;260 0;260 0", "0;0.1;0.22;0.6;0.72;0.95;1")}${anim("opacity", D, "1;1;0", "0;0.95;1")}<g transform="translate(14 42)">${box(0, 0, 112, 34, c.card, 6, `stroke="${c.accent}" stroke-width="2"`)}<text x="8" y="14" font-size="10" font-weight="600" fill="${c.accent}">CMR</text><rect x="8" y="21" width="38" height="5" rx="2.5" fill="${c.soft}"/><text x="104" y="25" font-size="9" text-anchor="end" fill="${c.ink}">TEAM-101</text></g></g>` +
-      `<g opacity="0">${anim("opacity", D, "0;0;1;1;0;0", "0;0.3;0.34;0.58;0.62;1")}${box(150, 82, 100, 26, c.accent, 13)}<path d="M162 95l4 4 8-8" stroke="${c.card}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${label(208, 99.5, "Approved", c.card, 12)}</g>`);
-  }
-
   // Voice agent: a short conversation that ends in a booking
   {
     const D = 9, k = (t) => n(t / D);
@@ -101,17 +90,57 @@ for (const [name, c] of Object.entries(themes)) {
   const bold = 'font-weight="600"';
   const icon = (d, x, y, z = 1, col = c.accent) => `<g transform="translate(${x} ${y}) scale(${z})" fill="none" stroke="${col}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
 
-  // Experience: a dot travels up the timeline from the first job to the current one
+  // Experience: each role with what I did, the stack and one highlight; a dot walks the timeline
   {
-    const jobs = [["Software Engineer (SDE-1)", "Rupeek Fintech", "Sep 2025 to now"], ["Software Engineering Intern", "Rupeek Fintech", "Apr to Aug 2025"], ["DSA and ML Mentor", "Coding Ninjas", "Jan to May 2024"], ["Machine Learning Intern", "The Sparks Foundation", "Nov 2023 to Jan 2024"]];
-    const y = (i) => 48 + i * 78, D = 10, at = (i) => (3 - i) * 0.2 + 0.05;
-    save("experience", 880, 426, jobs.map((j) => j.join(", ")).join(". ") + ". Loan renewals now take 2 to 3 hours instead of 2 to 3 days.",
-      `<path d="M40 ${y(0)}V${y(3)}" stroke="${c.line}" stroke-width="3"/><path d="M40 ${y(3)}V${y(0)}" stroke="${c.accent}" stroke-width="3" stroke-dasharray="234">${anim("stroke-dashoffset", D, "234;234;156;156;78;78;0;0;234", "0;0.05;0.25;0.27;0.45;0.47;0.65;0.96;1")}</path>` +
-      jobs.map(([role, firm, when], i) => box(72, y(i) - 32, 780, 64, c.card, 8, `stroke="${c.line}"`) +
-        `<rect x="72" y="${y(i) - 32}" width="780" height="64" rx="8" fill="none" stroke="${c.accent}" stroke-width="2" opacity="${i ? 0 : 1}">${anim("opacity", D, i ? "0;0;1;1;0;0" : "0;0;1;1;0", i ? `0;${n(at(i))};${n(at(i) + 0.03)};${n(at(i) + 0.15)};${n(at(i) + 0.2)};1` : `0;${n(at(0))};${n(at(0) + 0.03)};0.96;1`)}</rect>` +
-        `<circle cx="40" cy="${y(i)}" r="9" fill="${c.bg}" stroke="${c.accent}" stroke-width="3"/>` + left(94, y(i) - 4, role, c.ink, 19, bold) + left(94, y(i) + 19, firm, c.ink, 15.5, 'opacity="0.800"') + left(832, y(i) + 6, when, c.accent, 16, `${bold} text-anchor="end"`)).join("") +
-      `<circle cx="40" cy="${y(0)}" r="9" fill="none" stroke="${c.accent}" stroke-width="2">${anim("r", 2.4, "9;20")}${anim("opacity", 2.4, "0.9;0")}</circle>` +
-      left(72, 352, "Loan renewal time", c.ink, 16, bold) + [["Before", 440, "2 to 3 days", c.line], ["Now", 37, "2 to 3 hours", c.accent]].map(([t, w, v, col], i) => left(72, 381 + i * 27, t, c.ink, 15) + box(140, 368 + i * 27, 440, 16, c.soft, 8) + `<rect x="140" y="${368 + i * 27}" height="16" rx="8" width="${w}" fill="${col}">${anim("width", D, `16;16;${w};${w};16`, `0;0.1;${i ? 0.16 : 0.4};0.96;1`)}</rect>` + left(596, 382 + i * 27, v, c.ink, 15.5, bold)).join(""));
+    const jobs = [
+      ["Software Engineer (SDE-1)", "Rupeek Fintech, Bengaluru", "Sep 2025 to now", "Renewals: 2 to 3 days down to 2 to 3 hours", [
+        "Built the instant loan renewal workflow that closes the old loan and opens the new one",
+        "Built the voice agent for release calls; leading the renewal voice bot integration",
+        "Designed circuit-breaker failover for the eSign platform, with shared state in Redis",
+        "Mentor interns through onboarding, knowledge transfer and code review"],
+        ["Node.js", "Python", "LangGraph", "LiveKit", "Kafka", "Camunda", "Redis", "MongoDB", "AWS"]],
+      ["Software Engineering Intern", "Rupeek Fintech, Bengaluru", "Apr to Aug 2025", "Joined full time as SDE-1", [
+        "Built a LangGraph chatbot from scratch, with custom API tools",
+        "Built the eSign service teams use to request signatures, track status and get signing links"],
+        ["Python", "LangGraph", "Node.js", "Express", "MongoDB", "Redis"]],
+      ["DSA and ML Mentor", "Coding Ninjas, remote", "Jan to May 2024", "Rated 4.73 of 5", [
+        "Resolved about 600 student doubts in data structures, algorithms and machine learning",
+        "Reviewed students' machine learning projects"],
+        ["C++", "Python", "DSA", "Machine learning"]],
+      ["Machine Learning Intern", "The Sparks Foundation, remote", "Nov 2023 to Jan 2024", "", [
+        "Built regression and NLP models, from data cleaning to evaluation"],
+        ["Python", "scikit-learn", "pandas", "NLP"]],
+    ];
+    const D = 12, LH = 23, tops = []; let y = 14;
+    jobs.forEach(([, , , , pts]) => { const h = 66 + pts.length * LH + 46; tops.push([y, h]); y += h + 16; });
+    const H = y - 2, mid = (i) => tops[i][0] + 30, at = (i) => 0.05 + i * 0.2;
+    const lineLen = mid(3) - mid(0);
+    save("experience", 880, H, jobs.map(([r, f, w, hi, pts, st]) => `${r}, ${f}, ${w}. ${pts.join(". ")}. ${hi ? hi + ". " : ""}Stack: ${st.join(", ")}`).join(" "),
+      `<path d="M40 ${mid(0)}V${mid(3)}" stroke="${c.line}" stroke-width="3"/><path d="M40 ${mid(0)}V${mid(3)}" stroke="${c.accent}" stroke-width="3" stroke-dasharray="${lineLen}">${anim("stroke-dashoffset", D, `${lineLen};${lineLen};0;0;${lineLen}`, "0;0.05;0.65;0.95;1")}</path>` +
+      jobs.map(([role, firm, when, hi, pts, stack], i) => {
+        const [top, h] = tops[i], t = n(at(i));
+        let out = box(72, top, 780, h, c.card, 10, `stroke="${c.line}"`) +
+          `<rect x="72" y="${top}" width="780" height="${h}" rx="10" fill="none" stroke="${c.accent}" stroke-width="2" opacity="0">${anim("opacity", D, "0;0;1;1;0;0", `0;${t};${n(t + 0.03)};${n(t + 0.17)};${n(t + 0.2)};1`)}</rect>` +
+          `<circle cx="40" cy="${mid(i)}" r="9" fill="${c.bg}" stroke="${c.accent}" stroke-width="3"/><circle cx="40" cy="${mid(i)}" r="4" fill="${c.accent}" opacity="0">${anim("opacity", D, "0;0;1;1;0", `0;${t};${n(t + 0.02)};0.95;1`)}</circle>` +
+          left(94, top + 30, role, c.ink, 19, bold) + left(832, top + 30, when, c.accent, 15.5, `${bold} text-anchor="end"`) + left(94, top + 50, firm, c.ink, 14.5, 'opacity="0.75"');
+        pts.forEach((pt, k) => { const yy = top + 86 + k * LH; out += `<circle cx="100" cy="${yy - 5}" r="2.6" fill="${c.accent}"/>` + left(112, yy, pt, c.ink, 14.5); });
+        let x = 94; const cy = top + 66 + pts.length * LH + 12, by = top + 40;
+        stack.forEach((s) => { const w = Math.round(s.length * 7 + 22); out += box(x, cy, w, 24, c.soft, 12) + label(x + w / 2, cy + 16.5, s, c.ink, 12); x += w + 8; });
+        if (hi) { const w = Math.round(hi.length * 7.1 + 40), hx = 832 - w; out += `<g>${box(hx, by, w, 26, "none", 13, `stroke="${c.accent}" stroke-width="1.5"`)}<rect x="${hx}" y="${by}" width="${w}" height="26" rx="13" fill="${c.accent}" opacity="0.12">${anim("opacity", 3, "0.08;0.28;0.08")}</rect>${icon(I.star, hx + 9, by + 5, 0.65)}${left(hx + 28, by + 17.5, hi, c.accent, 12.5, bold)}</g>`; }
+        return out;
+      }).join("") +
+      `<circle cx="40" cy="${mid(0)}" r="9" fill="none" stroke="${c.accent}" stroke-width="2">${anim("r", 2.4, "9;20")}${anim("opacity", 2.4, "0.9;0")}</circle>`);
+  }
+
+  // Movie recommender: pick a film, similar ones slide in with their match score
+  {
+    const D = 9, picks = [["Interstellar", 92], ["The Prestige", 87], ["Tenet", 81], ["Shutter Island", 74]];
+    save("movies", 400, 210, "You pick Inception and the app ranks Interstellar, The Prestige, Tenet and Shutter Island by how closely they match",
+      box(16, 22, 110, 166, c.card, 10, `stroke="${c.accent}" stroke-width="2"`) + `<rect x="28" y="34" width="86" height="96" rx="6" fill="${c.soft}"/>` +
+      `<path d="M58 66l26 16-26 16z" fill="${c.accent}" opacity="0.9"/>` + label(71, 152, "Inception", c.ink, 13).replace("<text ", '<text font-weight="600" ') + label(71, 171, "You liked", c.accent, 11) +
+      `<path d="M134 105h22" stroke="${c.line}" stroke-width="2"/><path d="M150 99l7 6-7 6" stroke="${c.line}" stroke-width="2" fill="none"/>` +
+      picks.map(([t, m], i) => { const y = 22 + i * 43, s = n(0.08 + i * 0.1), bw = Math.round(m * 1.1);
+        return `<g opacity="0">${anim("opacity", D, "0;0;1;1;0", `0;${s};${n(s + 0.05)};0.93;1`)}<g>${go(D, "16 0;16 0;0 0;0 0", `0;${s};${n(s + 0.06)};1`)}${box(166, y, 218, 36, c.card, 8, `stroke="${c.line}"`)}${left(178, y + 15, t, c.ink, 12.5, bold)}${box(178, y + 21, 110, 6, c.soft, 3)}<rect x="178" y="${y + 21}" height="6" rx="3" fill="${c.accent}" width="${bw}">${anim("width", D, `0;0;${bw};${bw};0`, `0;${n(s + 0.04)};${n(s + 0.14)};0.93;1`)}</rect>${left(372, y + 23, `${m}%`, c.accent, 13, `${bold} text-anchor="end"`)}</g></g>`; }).join(""));
   }
 
   // Tools: a soft highlight moves from row to row
