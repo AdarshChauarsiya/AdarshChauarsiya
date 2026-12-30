@@ -17,9 +17,8 @@ const I = { // 24 by 24 line icons
   mail: '<rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M3 6l9 7 9-7"/>',
   page: '<path d="M5 2.500h9l5 5v14H5zM14 2.500v5h5M8.500 12h7M8.500 16h7"/>',
 };
-// Link icons: one blue that reads on both light and dark pages
-for (const [file, key] of [["portfolio", "globe"], ["linkedin", "people"], ["resume", "page"], ["leetcode", "code"], ["codestudio", "screen"], ["email", "mail"]])
-  writeFileSync(`assets/icon-${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b8dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[key]}</svg>`);
+// Brand marks from Simple Icons (CC0), 24 by 24
+const B = {"linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", "leetcode": "M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z", "codingninjas": "M23.198 0c-.499.264-1.209.675-1.79.984a542.82 542.82 0 000 6.242c.995-.526 1.761-.834 1.79-2.066V0zM8.743.181C7.298.144 5.613.65 4.47 1.414c-1.17.8-1.987 1.869-2.572 3.179A16.787 16.787 0 00.9 8.87c-.15 1.483-.128 3.079.025 4.677.27 1.855.601 3.724 1.616 5.456 1.57 2.62 4.313 4.109 7.262 4.19 3.41.246 7.233.53 11.411.807.022-2.005.01-5.418 0-6.25-3.206-.21-7.398-.524-11.047-.782-.443-.043-.896-.056-1.324-.172-1.086-.295-1.806-.802-2.374-1.757-.643-1.107-.875-2.832-.797-4.294.11-1.27.287-2.41 1.244-3.44.669-.56 1.307-.758 2.161-.84 5.17.345 7.609.53 12.137.858.032-1.133.01-3.46 0-6.229C16.561.752 12.776.474 8.743.181zm-.281 9.7c.174.675.338 1.305.729 1.903.537.832 1.375 1.127 2.388.877.76-.196 1.581-.645 2.35-1.282zm12.974 1.04l-5.447.689c.799.739 1.552 1.368 2.548 1.703.988.319 1.78.01 2.308-.777.209-.329.56-1.148.591-1.614zm.842 6.461c-.388.01-.665.198-.87.355.002 1.798 0 4.127 0 6.223.586-.297 1.135-.644 1.793-.998-.005-1.454.002-3.137-.005-4.707a.904.904 0 00-.917-.873z"};
 const themes = {
   light: { bg: "#eef2f7", card: "#ffffff", line: "#b8c4d3", ink: "#33475f", accent: "#3b6ea8", soft: "#dbe4ee", hues: ["#3b6ea8", "#7a55c2", "#0f8577", "#b06d12", "#c03d66", "#3d8538"] },
   dark: { bg: "#1a222d", card: "#263241", line: "#46566a", ink: "#c3cfdd", accent: "#7aa7d9", soft: "#303e50", hues: ["#7aa7d9", "#b49cf0", "#5cc9b8", "#eeb05a", "#f088a8", "#8ecf7e"] },
@@ -33,6 +32,25 @@ const label = (x, y, t, c, s = 13) => `<text x="${x}" y="${y}" font-size="${s}" 
 for (const [name, c] of Object.entries(themes)) {
   const save = (file, w, h, alt, body, bg = c.bg) => writeFileSync(`assets/${file}-${name}.svg`,
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">${bg ? box(0, 0, w, h, bg, 0) : ""}${body}</svg>`);
+
+
+  const left = (x, y, t, col, size, more = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${col}" ${more}>${t}</text>`;
+  const bold = 'font-weight="600"';
+  const icon = (d, x, y, z = 1, col = c.accent) => `<g transform="translate(${x} ${y}) scale(${z})" fill="none" stroke="${col}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
+  // Profile links: one pill per profile, brand-coloured icon, a soft shine that passes over each in turn
+  {
+    const links = [["portfolio", "Portfolio", I.globe, 0, c.hues[1]], ["linkedin", "LinkedIn", B.linkedin, 1, name === "light" ? "#0a66c2" : "#5aa5ec"], ["resume", "Resume", I.page, 0, c.hues[2]], ["leetcode", "LeetCode", B.leetcode, 1, name === "light" ? "#d98a00" : "#ffa116"], ["codestudio", "Code Studio", B.codingninjas, 1, name === "light" ? "#d35f1c" : "#f28a4c"], ["email", "Email", I.mail, 0, c.hues[4]]];
+    links.forEach(([file, text, d, solid, col], i) => {
+      const w = Math.round(48 + text.length * 7.9 + 16), H = 36, D = 9, t = n(0.08 + i * 0.1);
+      const mark = solid ? `<g transform="translate(12 9) scale(0.75)"><path d="${d}" fill="${col}"/></g>` : icon(d, 12, 9, 0.75, col);
+      writeFileSync(`assets/link-${file}-${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" role="img" aria-label="${text}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">` +
+        `<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="0.5" stop-color="${col}" stop-opacity="0.22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><clipPath id="cl"><rect width="${w}" height="${H}" rx="18"/></clipPath></defs>` +
+        `<rect x="0.75" y="0.75" width="${w - 1.5}" height="${H - 1.5}" rx="17.25" fill="${c.card}" stroke="${col}" stroke-opacity="0.55" stroke-width="1.5"/><rect width="${w}" height="${H}" rx="18" fill="${col}" fill-opacity="0.08"/>` +
+        `<g clip-path="url(#cl)"><rect y="0" width="40" height="${H}" fill="url(#sh)" transform="skewX(-20)"><animate attributeName="x" dur="${D}s" repeatCount="indefinite" values="-60;-60;${w + 20};${w + 20}" keyTimes="0;${t};${n(t + 0.12)};1"/></rect></g>` +
+        `<circle cx="21" cy="18" r="13" fill="${col}" fill-opacity="0.14"/>${mark}` +
+        `<text x="42" y="23" font-size="14" font-weight="600" fill="${c.ink}">${text}</text></svg>`);
+    });
+  }
 
   // Hero: what I build, one phrase at a time, over a quiet wave
   {
@@ -86,9 +104,6 @@ for (const [name, c] of Object.entries(themes)) {
     `<circle cx="140" cy="100" r="9" fill="${c.accent}"/>` + label(110, 134, "Circuit breaker", c.ink, 12) +
     [["Primary", 56, "1;1;0.35;0.35;1;1"], ["Backup", 144, "0.45;0.45;1;1;0.45;0.45"]].map(([t, y, v]) => `<g>${anim("opacity", 9, v, "0;0.34;0.38;0.66;0.70;1")}${box(262, y - 19, 88, 38, c.card, 6, `stroke="${c.line}"`)}${label(306, y + 5, t, c.ink)}</g>`).join(""));
 
-  const left = (x, y, t, col, size, more = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${col}" ${more}>${t}</text>`;
-  const bold = 'font-weight="600"';
-  const icon = (d, x, y, z = 1, col = c.accent) => `<g transform="translate(${x} ${y}) scale(${z})" fill="none" stroke="${col}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
 
   // Experience: each role with what I did, the stack and one highlight; a dot walks the timeline
   {

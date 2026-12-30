@@ -2,7 +2,14 @@
 
 Backend engineer at Rupeek Fintech, Bengaluru. I work on voice agents and document services.
 
-<p><img src="assets/icon-portfolio.svg" width="18" height="18" align="center" alt=""> <a href="https://adarshchauarsiya.github.io/Portfolio_1/">Portfolio</a> &nbsp;&nbsp; <img src="assets/icon-linkedin.svg" width="18" height="18" align="center" alt=""> <a href="https://www.linkedin.com/in/adarshchaurasiya/">LinkedIn</a> &nbsp;&nbsp; <img src="assets/icon-resume.svg" width="18" height="18" align="center" alt=""> <a href="https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z">Resume</a> &nbsp;&nbsp; <img src="assets/icon-leetcode.svg" width="18" height="18" align="center" alt=""> <a href="https://leetcode.com/u/Adarsh_Chaurasiya/">LeetCode</a> &nbsp;&nbsp; <img src="assets/icon-codestudio.svg" width="18" height="18" align="center" alt=""> <a href="https://www.naukri.com/code360/profile/86ff0df7-7617-466e-9b57-5a09cb30c265">Code Studio</a> &nbsp;&nbsp; <img src="assets/icon-email.svg" width="18" height="18" align="center" alt=""> <a href="mailto:adarshkumarchaurasiya@gmail.com">Email</a></p>
+<p>
+<a href="https://adarshchauarsiya.github.io/Portfolio_1/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" height="36" alt="Portfolio"></picture></a>
+<a href="https://www.linkedin.com/in/adarshchaurasiya/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" height="36" alt="LinkedIn"></picture></a>
+<a href="https://drive.google.com/uc?export=download&id=1VM_yq7TK9GERlcYgprzmNxUmCibXly-z"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-resume-dark.svg"><img src="assets/link-resume-light.svg" height="36" alt="Resume"></picture></a>
+<a href="https://leetcode.com/u/Adarsh_Chaurasiya/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-leetcode-dark.svg"><img src="assets/link-leetcode-light.svg" height="36" alt="LeetCode"></picture></a>
+<a href="https://www.naukri.com/code360/profile/86ff0df7-7617-466e-9b57-5a09cb30c265"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-codestudio-dark.svg"><img src="assets/link-codestudio-light.svg" height="36" alt="Code Studio"></picture></a>
+<a href="mailto:adarshkumarchaurasiya@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" height="36" alt="Email"></picture></a>
+</p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img width="100%" src="assets/hero-light.svg" alt="I build voice agents, document and eSign platforms, AI tools and real-time web apps"></picture>
 
