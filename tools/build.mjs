@@ -21,8 +21,8 @@ const I = { // 24 by 24 line icons
 for (const [file, key] of [["portfolio", "globe"], ["linkedin", "people"], ["resume", "page"], ["leetcode", "code"], ["codestudio", "screen"], ["email", "mail"]])
   writeFileSync(`assets/icon-${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b8dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[key]}</svg>`);
 const themes = {
-  light: { bg: "#eef2f7", card: "#ffffff", line: "#b8c4d3", ink: "#33475f", accent: "#3b6ea8", soft: "#dbe4ee" },
-  dark: { bg: "#1a222d", card: "#263241", line: "#46566a", ink: "#c3cfdd", accent: "#7aa7d9", soft: "#303e50" },
+  light: { bg: "#eef2f7", card: "#ffffff", line: "#b8c4d3", ink: "#33475f", accent: "#3b6ea8", soft: "#dbe4ee", hues: ["#3b6ea8", "#7a55c2", "#0f8577", "#b06d12", "#c03d66", "#3d8538"] },
+  dark: { bg: "#1a222d", card: "#263241", line: "#46566a", ink: "#c3cfdd", accent: "#7aa7d9", soft: "#303e50", hues: ["#7aa7d9", "#b49cf0", "#5cc9b8", "#eeb05a", "#f088a8", "#8ecf7e"] },
 };
 const n = (v) => +v.toFixed(2);
 const anim = (attr, dur, values, times = "") => `<animate attributeName="${attr}" dur="${dur}s" repeatCount="indefinite" values="${values}"${times ? ` keyTimes="${times}"` : ""}/>`;
@@ -40,9 +40,9 @@ for (const [name, c] of Object.entries(themes)) {
     save("hero", 880, 120, "I build voice agents, document and eSign platforms, AI tools and real-time web apps",
       Array.from({ length: 110 }, (_, i) => {
         const env = Math.sin((i / 109) * Math.PI), a = 2 + 14 * env * Math.abs(Math.sin(i * 0.33)), b = 2 + 14 * env * Math.abs(Math.sin(i * 0.33 + 1.1));
-        return `<rect x="${i * 8 + 2}" width="3" rx="1.5" y="${n(96 - a)}" height="${n(a * 2)}" fill="${c.accent}" opacity="${n(0.15 + 0.45 * env)}">${anim("height", 6, `${n(a * 2)};${n(b * 2)};${n(a * 2)}`)}${anim("y", 6, `${n(96 - a)};${n(96 - b)};${n(96 - a)}`)}</rect>`;
-      }).join("") +
-      label(440, 26, "I BUILD", c.accent, 13).replace("<text ", '<text letter-spacing="3" font-weight="600" ') +
+        return `<rect x="${i * 8 + 2}" width="3" rx="1.5" y="${n(96 - a)}" height="${n(a * 2)}" fill="url(#hw)" opacity="${n(0.3 + 0.55 * env)}">${anim("height", 6, `${n(a * 2)};${n(b * 2)};${n(a * 2)}`)}${anim("y", 6, `${n(96 - a)};${n(96 - b)};${n(96 - a)}`)}</rect>`;
+      }).join("") + `<defs><linearGradient id="hw" gradientUnits="userSpaceOnUse" x1="0" x2="880"><stop offset="0" stop-color="${c.hues[0]}"/><stop offset="0.35" stop-color="${c.hues[1]}"/><stop offset="0.65" stop-color="${c.hues[4]}"/><stop offset="1" stop-color="${c.hues[3]}"/></linearGradient></defs>` +
+      label(440, 26, "I BUILD", "url(#hw)", 13).replace("<text ", '<text letter-spacing="3" font-weight="600" ') +
       phrases.map((t, i) => { const s = i * q, e = s + q; return `<g opacity="0">${anim("opacity", D, "0;0;1;1;0;0", `0;${n(s)};${n(s + 0.03)};${n(e - 0.03)};${n(e)};1`)}<g>${go(D, "0 8;0 8;0 0;0 0;0 -8;0 -8", `0;${n(s)};${n(s + 0.03)};${n(e - 0.03)};${n(e)};1`)}${label(440, 60, t, c.ink, 26).replace("<text ", '<text font-weight="600" ')}</g></g>`; }).join(""), "");
   }
 
@@ -118,17 +118,17 @@ for (const [name, c] of Object.entries(themes)) {
     const H = y - 2, mid = (i) => tops[i][0] + 30, at = (i) => 0.05 + i * 0.2;
     const lineLen = mid(3) - mid(0);
     save("experience", 880, H, jobs.map(([r, f, w, hi, pts, st]) => `${r}, ${f}, ${w}. ${pts.join(". ")}. ${hi ? hi + ". " : ""}Stack: ${st.join(", ")}`).join(" "),
-      `<path d="M40 ${mid(0)}V${mid(3)}" stroke="${c.line}" stroke-width="3"/><path d="M40 ${mid(0)}V${mid(3)}" stroke="${c.accent}" stroke-width="3" stroke-dasharray="${lineLen}">${anim("stroke-dashoffset", D, `${lineLen};${lineLen};0;0;${lineLen}`, "0;0.05;0.65;0.95;1")}</path>` +
+      `<defs><linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${mid(0)}" y2="${mid(3)}">${[0, 1, 2, 3].map((k) => `<stop offset="${k / 3}" stop-color="${c.hues[k]}"/>`).join("")}</linearGradient></defs><path d="M40 ${mid(0)}V${mid(3)}" stroke="${c.line}" stroke-width="3"/><path d="M40 ${mid(0)}V${mid(3)}" stroke="url(#tl)" stroke-width="3" stroke-dasharray="${lineLen}">${anim("stroke-dashoffset", D, `${lineLen};${lineLen};0;0;${lineLen}`, "0;0.05;0.65;0.95;1")}</path>` +
       jobs.map(([role, firm, when, hi, pts, stack], i) => {
-        const [top, h] = tops[i], t = n(at(i));
+        const [top, h] = tops[i], t = n(at(i)), hu = c.hues[i];
         let out = box(72, top, 780, h, c.card, 10, `stroke="${c.line}"`) +
-          `<rect x="72" y="${top}" width="780" height="${h}" rx="10" fill="none" stroke="${c.accent}" stroke-width="2" opacity="0">${anim("opacity", D, "0;0;1;1;0;0", `0;${t};${n(t + 0.03)};${n(t + 0.17)};${n(t + 0.2)};1`)}</rect>` +
-          `<circle cx="40" cy="${mid(i)}" r="9" fill="${c.bg}" stroke="${c.accent}" stroke-width="3"/><circle cx="40" cy="${mid(i)}" r="4" fill="${c.accent}" opacity="0">${anim("opacity", D, "0;0;1;1;0", `0;${t};${n(t + 0.02)};0.95;1`)}</circle>` +
-          left(94, top + 30, role, c.ink, 19, bold) + left(832, top + 30, when, c.accent, 15.5, `${bold} text-anchor="end"`) + left(94, top + 50, firm, c.ink, 14.5, 'opacity="0.75"');
-        pts.forEach((pt, k) => { const yy = top + 86 + k * LH; out += `<circle cx="100" cy="${yy - 5}" r="2.6" fill="${c.accent}"/>` + left(112, yy, pt, c.ink, 14.5); });
+          `<rect x="72" y="${top}" width="780" height="${h}" rx="10" fill="none" stroke="${hu}" stroke-width="2" opacity="0">${anim("opacity", D, "0;0;1;1;0;0", `0;${t};${n(t + 0.03)};${n(t + 0.17)};${n(t + 0.2)};1`)}</rect>` +
+          `<circle cx="40" cy="${mid(i)}" r="9" fill="${c.bg}" stroke="${hu}" stroke-width="3"/><circle cx="40" cy="${mid(i)}" r="4" fill="${hu}" opacity="0">${anim("opacity", D, "0;0;1;1;0", `0;${t};${n(t + 0.02)};0.95;1`)}</circle>` +
+          `<rect x="73" y="${top + 14}" width="4" height="${h - 28}" rx="2" fill="${hu}"/>` + left(94, top + 30, role, c.ink, 19, bold) + left(832, top + 30, when, hu, 15.5, `${bold} text-anchor="end"`) + left(94, top + 50, firm, c.ink, 14.5, 'opacity="0.75"');
+        pts.forEach((pt, k) => { const yy = top + 86 + k * LH; out += `<circle cx="100" cy="${yy - 5}" r="2.6" fill="${hu}"/>` + left(112, yy, pt, c.ink, 14.5); });
         let x = 94; const cy = top + 66 + pts.length * LH + 12, by = top + 40;
-        stack.forEach((s) => { const w = Math.round(s.length * 7 + 22); out += box(x, cy, w, 24, c.soft, 12) + label(x + w / 2, cy + 16.5, s, c.ink, 12); x += w + 8; });
-        if (hi) { const w = Math.round(hi.length * 7.1 + 40), hx = 832 - w; out += `<g>${box(hx, by, w, 26, "none", 13, `stroke="${c.accent}" stroke-width="1.5"`)}<rect x="${hx}" y="${by}" width="${w}" height="26" rx="13" fill="${c.accent}" opacity="0.12">${anim("opacity", 3, "0.08;0.28;0.08")}</rect>${icon(I.star, hx + 9, by + 5, 0.65)}${left(hx + 28, by + 17.5, hi, c.accent, 12.5, bold)}</g>`; }
+        stack.forEach((s) => { const w = Math.round(s.length * 7 + 22); out += box(x, cy, w, 24, hu, 12, 'fill-opacity="0.13"') + label(x + w / 2, cy + 16.5, s, c.ink, 12); x += w + 8; });
+        if (hi) { const w = Math.round(hi.length * 7.1 + 40), hx = 832 - w; out += `<g>${box(hx, by, w, 26, "none", 13, `stroke="${hu}" stroke-width="1.5"`)}<rect x="${hx}" y="${by}" width="${w}" height="26" rx="13" fill="${hu}" opacity="0.12">${anim("opacity", 3, "0.08;0.28;0.08")}</rect>${icon(I.star, hx + 9, by + 5, 0.65)}${left(hx + 28, by + 17.5, hi, hu, 12.5, bold)}</g>`; }
         return out;
       }).join("") +
       `<circle cx="40" cy="${mid(0)}" r="9" fill="none" stroke="${c.accent}" stroke-width="2">${anim("r", 2.4, "9;20")}${anim("opacity", 2.4, "0.9;0")}</circle>`);
@@ -150,9 +150,9 @@ for (const [name, c] of Object.entries(themes)) {
     const rows = [["Languages", I.code, ["JavaScript", "Python", "Java", "C++", "SQL"]], ["Backend", I.server, ["Node.js", "Express", "FastAPI", "Kafka", "Camunda", "Socket.IO"]], ["AI and voice", I.mic, ["LangGraph", "LiveKit", "Groq", "Sarvam", "scikit-learn"]], ["Data", I.data, ["PostgreSQL", "MongoDB", "Redis", "MySQL"]], ["Cloud", I.cloud, ["AWS", "Docker", "Jenkins", "Grafana", "Render"]], ["Frontend", I.screen, ["React", "Vite", "Tailwind CSS", "Zustand", "Recharts"]]];
     const D = 12;
     save("tools", 880, 20 + rows.length * 54, rows.map((r) => `${r[0]}: ${r[2].join(", ")}`).join(". "), rows.map(([name, d, list], r) => {
-      const y = 18 + r * 54; let x = 232;
+      const y = 18 + r * 54, hu = c.hues[r]; let x = 232;
       const lit = (v) => anim("opacity", D, r ? `0;0;${v};${v};0;0` : `${v};${v};0;0`, r ? `0;${n(r / 6)};${n(r / 6 + 0.03)};${n(r / 6 + 0.13)};${n(Math.min(0.99, r / 6 + 0.165))};1` : "0;0.13;0.16;1");
-      return icon(d, 28, y + 6, 1.1) + left(68, y + 25, name, c.ink, 17, bold) + list.map((t, i) => { const w = Math.round(t.length * 8.6 + 34), o = box(x, y, w, 38, c.card, 19, `stroke="${c.line}"`) + `<rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="${c.accent}" opacity="0">${lit(0.28)}</rect><rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="none" stroke="${c.accent}" stroke-width="2" opacity="0">${lit(1)}</rect>` + label(x + w / 2, y + 25, t, c.ink, 16); x += w + 12; return o; }).join("");
+      return icon(d, 28, y + 6, 1.1, hu) + left(68, y + 25, name, c.ink, 17, bold) + list.map((t, i) => { const w = Math.round(t.length * 8.6 + 34), o = box(x, y, w, 38, c.card, 19, `stroke="${hu}" stroke-opacity="0.45"`) + box(x, y, w, 38, hu, 19, 'fill-opacity="0.07"') + `<rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="${hu}" opacity="0">${lit(0.22)}</rect><rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="none" stroke="${hu}" stroke-width="2" opacity="0">${lit(1)}</rect>` + label(x + w / 2, y + 25, t, c.ink, 16); x += w + 12; return o; }).join("");
     }).join(""));
   }
 
@@ -161,8 +161,8 @@ for (const [name, c] of Object.entries(themes)) {
     const list = [["Winner", "GIH Hackathon", I.cup], ["Runner-up", "Nest Hackathon", I.medal], ["Rank 3520", "TCS CodeVita, global", I.globe], ["4th place", "Intercollege Coding", I.flag], ["1000+", "LeetCode problems", I.code], ["850+", "Code Studio problems", I.screen], ["3rd in dept.", "B.Tech IT, CGPA 8.6", I.cap], ["4.73 of 5", "Coding Ninjas mentor", I.star]];
     const D = 10;
     save("achievements", 880, 372, list.map((l) => `${l[0]}, ${l[1]}`).join(". "), list.map(([big, small, d], i) => {
-      const x = 16 + (i % 4) * 214, y = 16 + (i >> 2) * 174, cx = x + 103, cy = y + 52, t = n(0.03 + i * 0.05);
-      return box(x, y, 206, 166, c.card, 10, `stroke="${c.line}"`) + `<circle cx="${cx}" cy="${cy}" r="32" fill="${c.soft}"/><circle cx="${cx}" cy="${cy}" r="32" fill="none" stroke="${c.accent}" stroke-width="3" stroke-linecap="round" stroke-dasharray="202" transform="rotate(-90 ${cx} ${cy})">${anim("stroke-dashoffset", D, "202;202;0;0;202", `0;${t};${n(t + 0.12)};0.94;1`)}</circle>` + icon(d, cx - 16.8, cy - 16.8, 1.4) + label(cx, y + 118, `<tspan ${bold}>${big}</tspan>`, c.ink, 20) + label(cx, y + 143, small, c.ink, 14.5);
+      const x = 16 + (i % 4) * 214, y = 16 + (i >> 2) * 174, cx = x + 103, cy = y + 52, t = n(0.03 + i * 0.05), hu = c.hues[[0, 1, 2, 3, 4, 5, 2, 1][i]];
+      return box(x, y, 206, 166, c.card, 10, `stroke="${c.line}"`) + `<circle cx="${cx}" cy="${cy}" r="32" fill="${hu}" fill-opacity="0.13"/><circle cx="${cx}" cy="${cy}" r="32" fill="none" stroke="${hu}" stroke-width="3" stroke-linecap="round" stroke-dasharray="202" transform="rotate(-90 ${cx} ${cy})">${anim("stroke-dashoffset", D, "202;202;0;0;202", `0;${t};${n(t + 0.12)};0.94;1`)}</circle>` + icon(d, cx - 16.8, cy - 16.8, 1.4, hu) + label(cx, y + 118, `<tspan ${bold}>${big}</tspan>`, c.ink, 20) + label(cx, y + 143, small, c.ink, 14.5);
     }).join(""));
   }
 }
